@@ -146,7 +146,11 @@
 
     move-result-object v0
 
-    const-string v2, "\u56fe\u7247\u4fdd\u5b58\u56fe\u5e93\u6210\u529f"
+    const-string v2, "img_saved"
+
+    invoke-static {v2}, Lcom/igrs/fix/Txt;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-static {v0, v2, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 

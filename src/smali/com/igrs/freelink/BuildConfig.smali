@@ -14,7 +14,7 @@
 
 .field public static final VERSION_CODE:I = 0xd7
 
-.field public static final VERSION_NAME:Ljava/lang/String; = "1.3.51"
+.field public static final VERSION_NAME:Ljava/lang/String; = "1.4"
 
 .field public static final isSink:Z = true
 

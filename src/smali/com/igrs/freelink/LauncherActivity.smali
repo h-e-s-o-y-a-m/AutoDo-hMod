@@ -1024,7 +1024,8 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1
+    # autodofix: китайская картинка-слоган не показывается никогда, вместо неё текст hmod_slogan_*
+    goto :cond_1
 
     .line 69
     invoke-virtual {p1, v1}, Landroid/widget/ImageView;->setVisibility(I)V

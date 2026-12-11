@@ -43,7 +43,11 @@
 
     move-result-object v0
 
-    const-string v1, "\u5f88\u62b1\u6b49,\u7a0b\u5e8f\u51fa\u73b0\u5f02\u5e38,\u5373\u5c06\u91cd\u542f."
+    const-string v1, "crash"
+
+    invoke-static {v1}, Lcom/igrs/fix/Txt;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     const/4 v2, 0x1
 

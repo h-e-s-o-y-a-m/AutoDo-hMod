@@ -3,4 +3,8 @@
   xmlns:android="http://schemas.android.com/apk/res/android">
     <ImageView android:layout_width="@dimen/al_wdh_size_355dp" android:layout_height="@dimen/al_wdh_size_269dp" android:layout_marginTop="@dimen/al_wdh_size_99dp" android:src="@drawable/ic_launcher_top" android:scaleType="fitCenter" android:layout_centerHorizontal="true" android:layout_marginStart="@dimen/al_wdh_size_10dp" android:layout_marginEnd="@dimen/al_wdh_size_10dp" />
     <ImageView android:id="@id/iv_logo" android:layout_width="@dimen/al_wdh_size_159dp" android:layout_height="@dimen/al_wdh_size_63dp" android:layout_marginBottom="@dimen/al_wdh_size_71dp" android:src="@drawable/ic_launcher_bottom" android:scaleType="fitCenter" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+    <LinearLayout android:orientation="vertical" android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/al_wdh_size_71dp" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" android:paddingStart="@dimen/al_wdh_size_24dp" android:paddingEnd="@dimen/al_wdh_size_24dp">
+        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="#ff0055a6" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hmod_slogan_title" />
+        <TextView android:textSize="15.0sp" android:textColor="#ff666666" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_8dp" android:text="@string/hmod_slogan_sub" />
+    </LinearLayout>
 </RelativeLayout>

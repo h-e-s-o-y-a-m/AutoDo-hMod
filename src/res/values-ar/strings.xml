@@ -187,7 +187,7 @@
     <string name="txt_hid_isee">فهمت</string>
     <string name="txt_hot_connect">نقطة ساخنة</string>
     <string name="txt_i_see">فهمت</string>
-    <string name="txt_icp">ICP备案号：苏ICP备2021035080号-4A</string>
+    <string name="txt_icp"></string>
     <string name="txt_is_screen_quenching">هل تريد تعيين الشاشة إلى عدم الخروج من الدولة لضمان أن يتم عرض الشاشة مرآة دائما على نظام السيارة</string>
     <string name="txt_last_step_hint">نهائي</string>
     <string name="txt_loading">تحميل ...</string>
@@ -237,4 +237,20 @@
     <string name="wifi_switch">يرجى بدوره على واي فاي</string>
     <string name="wifi_switch_sub">تأكد من أن جهاز الكمبيوتر الخاص بك تمكين بلوتوث والشبكات المحلية اللاسلكية</string>
     <string name="yes">حق .</string>
+    <string name="hmod_no_content">لا يوجد محتوى لعرضه</string>
+    <string name="hmod_bt_request_title">يريد AutoDo استخدام البلوتوث</string>
+    <string name="hmod_bt_request_hint">شغّل البلوتوث للعثور على السيارة تلقائيًا</string>
+    <string name="hmod_conn_request">تم استلام طلب اتصال</string>
+    <string name="hmod_ignore">تجاهل</string>
+    <string name="hmod_camera_title">مطلوب الوصول إلى الكاميرا</string>
+    <string name="txt_app_need_location_permission_title">يحتاج %s إلى إذن الموقع</string>
+    <string name="txt_app_need_location_permission_hint">يُستخدم للعثور على الأجهزة القريبة للاتصال بها</string>
+    <string name="txt_audio_title">يحتاج %s إلى إذن الميكروفون</string>
+    <string name="txt_audio_hint">يُستخدم لالتقاط الصوت وتشغيله. بدونه سيكون البث بلا صوت</string>
+    <string name="txt_camera_title">يحتاج %s إلى إذن الكاميرا</string>
+    <string name="txt_camera_hint">يُستخدم للاتصال عبر رمز QR. بدونه لن يعمل المسح</string>
+    <string name="txt_cancel">إلغاء</string>
+    <string name="txt_to_set">الانتقال إلى الإعدادات</string>
+    <string name="hmod_slogan_title">تنقّل ذكي بلمسة واحدة</string>
+    <string name="hmod_slogan_sub">شاشة هاتفك على شاشة السيارة</string>
 </resources>

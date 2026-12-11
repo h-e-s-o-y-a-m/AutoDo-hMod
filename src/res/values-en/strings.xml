@@ -12,7 +12,7 @@
     <string name="confirm">Confirm</string>
     <string name="connect">Connect</string>
     <string name="connected">Connected</string>
-    <string name="current_version">Current Version：V%s</string>
+    <string name="current_version">Current version: V%s</string>
     <string name="download_apk_failed">Download failed</string>
     <string name="download_apk_failed_retry">Download failed,please retry</string>
     <string name="downloading">Downloading</string>
@@ -26,7 +26,7 @@
     <string name="new_version_info_error">Failed to read the latest version</string>
     <string name="newest_version">The current version is already the latest</string>
     <string name="open">Open</string>
-    <string name="open_source_license">Open source License</string>
+    <string name="open_source_license">Open source licenses</string>
     <string name="retry">Retry</string>
     <string name="setting">Settings</string>
     <string name="soft_agreement">Software License Agreement</string>
@@ -54,7 +54,7 @@
     <string name="txt_connect_help1">Anti-disconnection Settings</string>
     <string name="txt_connect_help1No">01 </string>
     <string name="txt_connect_help1_hint1">For more stable AutoDo connections, it is recommended to set anti disconnection settings</string>
-    <string name="txt_connect_help1_hint2">For details, see Help Center - User Guide - Anti-Disconnection Settings.</string>
+    <string name="txt_connect_help1_hint2">See the Help Center for details</string>
     <string name="txt_connect_help2No">02 </string>
     <string name="txt_connect_help2_hint1">Connect to the Bluetooth list on the car and ensure that the ‘Media’ is checked</string>
     <string name="txt_connect_help3">Connect</string>
@@ -66,7 +66,7 @@
     <string name="txt_connecting_network">Connecting to the network</string>
     <string name="txt_connection_failure">Connection failure</string>
     <string name="txt_connection_help">Help</string>
-    <string name="txt_connection_timeout">connection timed out</string>
+    <string name="txt_connection_timeout">Connection timed out</string>
     <string name="txt_control_type">Control Mode</string>
     <string name="txt_current_version">Current Version</string>
     <string name="txt_device_connected">Connected device</string>
@@ -83,14 +83,14 @@
     <string name="txt_hid_isee">I see</string>
     <string name="txt_hot_connect">Hotspot</string>
     <string name="txt_i_see">I see</string>
-    <string name="txt_icp">ICP备案号：苏ICP备2021035080号-4A</string>
-    <string name="txt_is_screen_quenching">do you want to set the screen to a non-extinguishing state which ensures the mirrored screen is always displayed on the car</string>
-    <string name="txt_last_step_hint">Last</string>
+    <string name="txt_icp"></string>
+    <string name="txt_is_screen_quenching">Keep the phone screen on so the image in the car is always shown?</string>
+    <string name="txt_last_step_hint">Back</string>
     <string name="txt_loading">Loading</string>
     <string name="txt_mile">Trip</string>
     <string name="txt_moblie_hot_connected_hint">AutoDo cannot connect when mobile hotspot is turned on. Please turn off mobile hotspot first</string>
     <string name="txt_mouse">Mouse</string>
-    <string name="txt_multimedia">multi-media</string>
+    <string name="txt_multimedia">Multimedia</string>
     <string name="txt_multimedia_setting_sub_title">Car Bluetooth List ->Advanced Settings ->Manage Paired Devices ->Multimedia Options in Connected Devices</string>
     <string name="txt_multimedia_setting_title">Bluetooth multimedia audio settings</string>
     <string name="txt_network_connect_method">Network Connection Mode</string>
@@ -106,9 +106,9 @@
     <string name="txt_quick_setting">Quick Settings</string>
     <string name="txt_reconnecting_network">Reconnecting network</string>
     <string name="txt_refresh">Refresh</string>
-    <string name="txt_remainL">Remaining fuel amount</string>
+    <string name="txt_remainL">Fuel</string>
     <string name="txt_report">Driving report</string>
-    <string name="txt_residue_count">Remaining attempts:% d</string>
+    <string name="txt_residue_count">Remaining attempts: %d</string>
     <string name="txt_security_privacy_hint">For the sake of user privacy, the Android system prohibits screen grabbing on privacy pages such as password/copyrighted videos/screen sharing protection, and the content may be displayed in a black window. AutoDo follows the system mechanism, so when you encounter a black window page (such as screen unlocking, password input, etc.) during the screen projection process, you need to operate it on your mobile phone.</string>
     <string name="txt_security_privacy_title">Privacy reminder</string>
     <string name="txt_set_pwd_dialog_title">Enter your phone password to quickly unlock the screen lock screen</string>
@@ -129,8 +129,24 @@
     <string name="update_apk">Check for updates</string>
     <string name="version">Version</string>
     <string name="web_2back_finish">Press again to return and exit the current page</string>
-    <string name="welcome" formatted="false">Welcome to %s. Before using the app, please read and fully understand 《%s》 and 《%s》. If you agree with the above content, please click Agree and start using the App</string>
+    <string name="welcome" formatted="false">Welcome to %s. Before using the app, please read “%s” and “%s”. If you agree, tap Agree to start using the app.</string>
     <string name="wifi_switch">Please turn on Wi-Fi first</string>
     <string name="wifi_switch_sub">Please confirm that the computer has Bluetooth and WLAN enabled</string>
     <string name="yes">Yes</string>
+    <string name="hmod_no_content">Nothing to display</string>
+    <string name="hmod_bt_request_title">AutoDo wants to use Bluetooth</string>
+    <string name="hmod_bt_request_hint">Turn on Bluetooth to find the car automatically</string>
+    <string name="hmod_conn_request">Connection request received</string>
+    <string name="hmod_ignore">Ignore</string>
+    <string name="hmod_camera_title">Camera access needed</string>
+    <string name="txt_app_need_location_permission_title">%s needs location access</string>
+    <string name="txt_app_need_location_permission_hint">Used to find nearby devices to connect to</string>
+    <string name="txt_audio_title">%s needs microphone access</string>
+    <string name="txt_audio_hint">Used to capture and play sound. Without it, casting will have no sound</string>
+    <string name="txt_camera_title">%s needs camera access</string>
+    <string name="txt_camera_hint">Used to connect by QR code. Without it, QR scanning will not work</string>
+    <string name="txt_cancel">Cancel</string>
+    <string name="txt_to_set">Go to Settings</string>
+    <string name="hmod_slogan_title">Smart driving, one tap away</string>
+    <string name="hmod_slogan_sub">Your phone screen on the car display</string>
 </resources>

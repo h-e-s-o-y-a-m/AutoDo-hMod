@@ -10,7 +10,7 @@ BT="$SDK/build-tools/34.0.0"
 ANDROID_JAR="$SDK/platforms/android-34/android.jar"
 KS=keystore/autodo-mod.jks
 KS_PASS="${KS_PASS:-autodomod}"
-VERSION=$(grep 'versionName:' src/apktool.yml | awk '{print $2}')
+VERSION=$(grep 'versionName:' src/apktool.yml | awk '{print $2}' | tr -d '"')
 OUT="build/AutoDo-$VERSION.apk"
 
 # 1. Helper-классы: Java -> class -> dex -> smali в src/smali_classes2

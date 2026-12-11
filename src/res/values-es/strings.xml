@@ -187,7 +187,7 @@
     <string name="txt_hid_isee">Lo entiendo.</string>
     <string name="txt_hot_connect">Punto de acceso</string>
     <string name="txt_i_see">Lo entiendo</string>
-    <string name="txt_icp">ICP备案号：苏ICP备2021035080号-4A</string>
+    <string name="txt_icp"></string>
     <string name="txt_is_screen_quenching">¿¿ es necesario configurar la pantalla en un Estado no apagado para asegurarse de que la pantalla espejo siempre se muestra en el sistema del automóvil?</string>
     <string name="txt_last_step_hint">Último</string>
     <string name="txt_loading">Carga</string>
@@ -237,4 +237,20 @@
     <string name="wifi_switch">Por favor, encienda Wi - Fi primero</string>
     <string name="wifi_switch_sub">Asegúrese de que el ordenador está habilitado con bluetooth y LAN inalámbrica</string>
     <string name="yes">Sí.</string>
+    <string name="hmod_no_content">No hay contenido para mostrar</string>
+    <string name="hmod_bt_request_title">AutoDo quiere usar Bluetooth</string>
+    <string name="hmod_bt_request_hint">Active Bluetooth para buscar el coche automáticamente</string>
+    <string name="hmod_conn_request">Solicitud de conexión recibida</string>
+    <string name="hmod_ignore">Ignorar</string>
+    <string name="hmod_camera_title">Se necesita acceso a la cámara</string>
+    <string name="txt_app_need_location_permission_title">%s necesita acceso a la ubicación</string>
+    <string name="txt_app_need_location_permission_hint">Se usa para encontrar dispositivos cercanos para conectarse</string>
+    <string name="txt_audio_title">%s necesita acceso al micrófono</string>
+    <string name="txt_audio_hint">Se usa para capturar y reproducir el sonido. Sin él, la transmisión no tendrá sonido</string>
+    <string name="txt_camera_title">%s necesita acceso a la cámara</string>
+    <string name="txt_camera_hint">Se usa para conectar con código QR. Sin él, no se podrá escanear</string>
+    <string name="txt_cancel">Cancelar</string>
+    <string name="txt_to_set">Ir a Ajustes</string>
+    <string name="hmod_slogan_title">Viajes inteligentes con un toque</string>
+    <string name="hmod_slogan_sub">La pantalla de tu teléfono en el coche</string>
 </resources>

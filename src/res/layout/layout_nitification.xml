@@ -2,7 +2,7 @@
 <RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <ImageView android:id="@id/img_icon" android:layout_width="12.0dp" android:layout_height="12.0dp" android:layout_margin="16.0dp" android:src="@drawable/ic_launcher" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="收到一个连接请求" android:layout_toRightOf="@id/img_icon" />
-    <Button android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginLeft="16.0dp" android:layout_marginTop="10.0dp" android:text="连接" />
-    <Button android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginRight="16.0dp" android:text="忽略" android:layout_alignParentRight="true" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hmod_conn_request" android:layout_toRightOf="@id/img_icon" />
+    <Button android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginLeft="16.0dp" android:layout_marginTop="10.0dp" android:text="@string/connect" />
+    <Button android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginRight="16.0dp" android:text="@string/hmod_ignore" android:layout_alignParentRight="true" />
 </RelativeLayout>

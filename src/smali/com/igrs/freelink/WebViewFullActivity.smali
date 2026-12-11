@@ -113,12 +113,20 @@
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "\u9000\u51fa"
+    const-string v1, "exit"
+
+    invoke-static {v1}, Lcom/igrs/fix/Txt;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     .line 285
     invoke-virtual {v0, v1}, Landroidx/appcompat/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroidx/appcompat/app/AlertDialog$Builder;
 
-    const-string v1, "\u662f\u5426\u9000\u51fa\u672c\u9875?"
+    const-string v1, "exit_q"
+
+    invoke-static {v1}, Lcom/igrs/fix/Txt;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     .line 286
     invoke-virtual {v0, v1}, Landroidx/appcompat/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroidx/appcompat/app/AlertDialog$Builder;
@@ -128,7 +136,11 @@
 
     invoke-direct {v1, p0}, Lcom/igrs/freelink/WebViewFullActivity$6;-><init>(Lcom/igrs/freelink/WebViewFullActivity;)V
 
-    const-string v2, "\u662f"
+    const-string v2, "yes"
+
+    invoke-static {v2}, Lcom/igrs/fix/Txt;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Landroidx/appcompat/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroidx/appcompat/app/AlertDialog$Builder;
 
@@ -137,7 +149,11 @@
 
     invoke-direct {v1, p0}, Lcom/igrs/freelink/WebViewFullActivity$7;-><init>(Lcom/igrs/freelink/WebViewFullActivity;)V
 
-    const-string v2, "\u5426"
+    const-string v2, "no"
+
+    invoke-static {v2}, Lcom/igrs/fix/Txt;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Landroidx/appcompat/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroidx/appcompat/app/AlertDialog$Builder;
 

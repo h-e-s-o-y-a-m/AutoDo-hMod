@@ -173,7 +173,8 @@
 
     move-result v0
 
-    const/16 v2, 0xc
+    # autodofix: 28 символов вместо 12 — русские заголовки не влезали
+    const/16 v2, 0x1c
 
     if-le v0, v2, :cond_0
 
@@ -190,7 +191,7 @@
 
     move-result-object p1
 
-    const-string v0, "..."
+    const-string v0, "…"
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
