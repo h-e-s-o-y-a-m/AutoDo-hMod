@@ -828,7 +828,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_d
+    # hmod: ошибку HID показываем на всех телефонах, не только Oppo/OnePlus
 
     .line 163
     :cond_3

@@ -235,7 +235,7 @@
     <string name="web_2back_finish">Нажмите ещё раз, чтобы закрыть страницу</string>
     <string name="welcome" formatted="false">Добро пожаловать в %s. Перед началом работы прочитайте «%s» и «%s». Если вы согласны, нажмите «Принимаю»</string>
     <string name="wifi_switch">Сначала включите Wi-Fi</string>
-    <string name="wifi_switch_sub">Проверьте, что на компьютере включены Bluetooth и Wi-Fi</string>
+    <string name="wifi_switch_sub">Проверьте, что в машине включены Bluetooth и Wi-Fi</string>
     <string name="yes">Да</string>
     <string name="hmod_no_content">Нет содержимого</string>
     <string name="hmod_bt_request_title">AutoDo запрашивает доступ к Bluetooth</string>

@@ -131,7 +131,7 @@
     <string name="web_2back_finish">Press again to return and exit the current page</string>
     <string name="welcome" formatted="false">Welcome to %s. Before using the app, please read “%s” and “%s”. If you agree, tap Agree to start using the app.</string>
     <string name="wifi_switch">Please turn on Wi-Fi first</string>
-    <string name="wifi_switch_sub">Please confirm that the computer has Bluetooth and WLAN enabled</string>
+    <string name="wifi_switch_sub">Make sure Bluetooth and Wi-Fi are turned on in the car</string>
     <string name="yes">Yes</string>
     <string name="hmod_no_content">Nothing to display</string>
     <string name="hmod_bt_request_title">AutoDo wants to use Bluetooth</string>

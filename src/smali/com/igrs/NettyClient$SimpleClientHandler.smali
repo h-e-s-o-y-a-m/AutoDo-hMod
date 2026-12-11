@@ -133,6 +133,8 @@
 .method private rev_data(B[B)V
     .locals 8
 
+    invoke-static {p1, p2}, Lcom/igrs/fix/TouchProbe;->onPacket(B[B)V
+
     const-string v0, "00:00:00:00:00:00"
 
     const-string v1, "cmd_0_dataStr="

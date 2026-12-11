@@ -52,6 +52,7 @@ public final class ServiceForeground {
     public static void setConnected(boolean c) {
         if (connected == c) return;
         connected = c;
+        if (c) TouchProbe.reset();
         Service s = service;
         if (s == null) return;
         try {
