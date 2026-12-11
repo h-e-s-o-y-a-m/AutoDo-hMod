@@ -1244,6 +1244,9 @@
 .method public onCreate()V
     .locals 2
 
+    # autodofix: foreground-сервис, чтобы система не выгружала процесс во время работы с машиной
+    invoke-static {p0}, Lcom/igrs/fix/ServiceForeground;->start(Landroid/app/Service;)V
+
     .line 85
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
 
@@ -1311,6 +1314,9 @@
 
 .method public onDestroy()V
     .locals 2
+
+    # autodofix: снять foreground и уведомление
+    invoke-static {p0}, Lcom/igrs/fix/ServiceForeground;->stop(Landroid/app/Service;)V
 
     .line 550
     invoke-super {p0}, Landroid/app/Service;->onDestroy()V

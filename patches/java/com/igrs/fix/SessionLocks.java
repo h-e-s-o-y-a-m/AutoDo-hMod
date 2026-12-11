@@ -16,6 +16,7 @@ public final class SessionLocks {
     private SessionLocks() {}
 
     public static synchronized void onDevice(Context ctx, Object device) {
+        ServiceForeground.setConnected(device != null);
         try {
             if (device != null) {
                 if (highPerf == null) {
