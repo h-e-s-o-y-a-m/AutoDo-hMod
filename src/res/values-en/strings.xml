@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about">About</string>
-    <string name="app_name">AutoDo</string>
+    <string name="app_name">AutoDo hMod</string>
     <string name="authorize">Authorization</string>
     <string name="break_">Skip</string>
     <string name="bt_switch">Please turn on Bluetooth first</string>

@@ -152,12 +152,12 @@
     :goto_0
     if-eqz v1, :cond_2
 
-    const-string v3, "AutoDo: \u043c\u0430\u0448\u0438\u043d\u0430 \u0436\u0434\u0451\u0442 \u0442\u0440\u0430\u043d\u0441\u043b\u044f\u0446\u0438\u044e"
+    const-string v3, "AutoDo hMod: \u043c\u0430\u0448\u0438\u043d\u0430 \u0436\u0434\u0451\u0442 \u0442\u0440\u0430\u043d\u0441\u043b\u044f\u0446\u0438\u044e"
 
     goto :goto_1
 
     :cond_2
-    const-string v3, "AutoDo: car is waiting for casting"
+    const-string v3, "AutoDo hMod: car is waiting for casting"
 
     .line 78
     :goto_1

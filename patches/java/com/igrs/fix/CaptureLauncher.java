@@ -74,7 +74,7 @@ public final class CaptureLauncher {
         }
         boolean ru = "ru".equals(Locale.getDefault().getLanguage());
         String channelName = ru ? "Запуск трансляции на машину" : "Start casting to car";
-        String title = ru ? "AutoDo: машина ждёт трансляцию" : "AutoDo: car is waiting for casting";
+        String title = ru ? "AutoDo hMod: машина ждёт трансляцию" : "AutoDo hMod: car is waiting for casting";
         String text = ru ? "Нажмите, чтобы разрешить трансляцию экрана" : "Tap to allow screen casting";
 
         if (Build.VERSION.SDK_INT >= 26) {
