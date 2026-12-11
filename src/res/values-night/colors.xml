@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_191919">#ffedeef0</color>
+    <color name="color_333333">#ffe2e4e8</color>
+    <color name="color_666666">#ffa9adb4</color>
+    <color name="color_999999">#ff80858d</color>
+    <color name="color_808080">#ff80858d</color>
+    <color name="color_CCCCCC">#ff4a4e55</color>
+    <color name="color_EDEDED">#ff2c3036</color>
+    <color name="color_F3F3F3">#ff262a30</color>
+    <color name="color_EDEEF0">#ff2c3036</color>
+    <color name="color_D4D8DD">#ff3a3f46</color>
+    <color name="color_BBBFC5">#ff5a5f66</color>
+    <color name="system_bg">#ff101214</color>
+    <color name="color_FAFBFF">#ff101214</color>
+    <color name="title_font">#ffedeef0</color>
+    <color name="color_0054A6">#ff3f82e8</color>
+    <color name="color_6FB8FF">#ff2f6fd0</color>
+    <color name="hmod_surface">#ff1f2329</color>
+    <color name="hmod_surface_pressed">#ff262a30</color>
+    <color name="hmod_status_card">#ff1b1e22</color>
+    <color name="hmod_ripple">#33ffffff</color>
+    <color name="hmod_ripple_light">#40ffffff</color>
+    <color name="hmod_tonal">#ff2e343d</color>
+    <color name="hmod_home_top">#ff2a2f37</color>
+    <color name="hmod_home_bottom">#ff121417</color>
+    <color name="color_D8D8D8">#ff2c3036</color>
+</resources>

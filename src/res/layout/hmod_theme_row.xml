@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center_vertical" android:background="@drawable/btn_white_round_4dp" android:padding="@dimen/al_wdh_size_16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_10dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/al_font_size_12sp" android:textColor="@color/color_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hmod_theme" android:layout_centerVertical="true" />
+    <TextView android:tag="value" android:textSize="@dimen/al_font_size_12sp" android:textColor="@color/color_999999" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:drawableEnd="@drawable/ic_setting_right" android:layout_alignParentEnd="true" />
+</RelativeLayout>

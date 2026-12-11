@@ -42,7 +42,8 @@
 
     move-result v0
 
-    const/4 v1, 0x3
+    # hmod: заставка 1 с вместо 3 с — таймер ничего не ждёт
+    const/4 v1, 0x1
 
     if-lt v0, v1, :cond_0
 

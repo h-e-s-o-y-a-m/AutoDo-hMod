@@ -259,4 +259,8 @@
     <string name="hmod_debug_share">Отправить журнал</string>
     <string name="hmod_debug_empty">Журнал пуст</string>
     <string name="hmod_debug_zip_fail">Не удалось собрать архив</string>
+    <string name="hmod_theme">Тема</string>
+    <string name="hmod_theme_system">Как в системе</string>
+    <string name="hmod_theme_light">Светлая</string>
+    <string name="hmod_theme_dark">Тёмная</string>
 </resources>

@@ -534,6 +534,20 @@
     .line 212
     invoke-super {p0}, Landroidx/appcompat/app/AppCompatActivity;->onResume()V
 
+    # hmod: пересоздать после смены темы, если машина не подключена
+    invoke-static {p0}, Lcom/igrs/fix/Ui;->onMainResume(Landroid/app/Activity;)V
+
+    return-void
+.end method
+
+.method public onConfigurationChanged(Landroid/content/res/Configuration;)V
+    .locals 0
+
+    invoke-super {p0, p1}, Landroidx/appcompat/app/AppCompatActivity;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+
+    # hmod: система сменила тему при открытом главном экране
+    invoke-static {p0}, Lcom/igrs/fix/Ui;->onMainResume(Landroid/app/Activity;)V
+
     return-void
 .end method
 

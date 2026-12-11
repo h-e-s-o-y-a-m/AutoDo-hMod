@@ -9,6 +9,7 @@ import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.File;
@@ -37,6 +38,15 @@ public final class DebugToggle {
             ViewGroup parent = (ViewGroup) anchor.getParent();
             int at = parent.indexOfChild(anchor) + 1;
 
+            int themeId = id(a, "hmod_theme_row", "layout");
+            if (themeId != 0) {
+                View theme = LayoutInflater.from(a).inflate(themeId, parent, false);
+                parent.addView(theme, at++);
+                TextView value = (TextView) theme.findViewWithTag("value");
+                value.setText(themeName(a, Ui.themeMode(a)));
+                theme.setOnClickListener(new ThemeClick(a));
+            }
+
             View row = LayoutInflater.from(a).inflate(rowId, parent, false);
             parent.addView(row, at);
             View sw = row.findViewWithTag("switch");
@@ -60,6 +70,60 @@ public final class DebugToggle {
         return id == 0 ? name : a.getString(id, args);
     }
 
+    static String themeName(Activity a, int m) {
+        return str(a, m == 1 ? "hmod_theme_light" : m == 2 ? "hmod_theme_dark" : "hmod_theme_system");
+    }
+
+    /** Окно выбора темы в стиле диалогов приложения: три строки с галочкой, «Отмена» и «Подтвердить». */
+    static final class ThemeClick implements View.OnClickListener {
+        final Activity a;
+        ThemeClick(Activity a) { this.a = a; }
+
+        @Override public void onClick(View v) {
+            int layout = id(a, "hmod_theme_dialog", "layout");
+            int style = id(a, "dialog", "style");
+            if (layout == 0) return;
+            final android.app.Dialog d = style == 0 ? new android.app.Dialog(a) : new android.app.Dialog(a, style);
+            final View root = LayoutInflater.from(a).inflate(layout, null);
+            d.setContentView(root);
+            final int[] selected = {Ui.themeMode(a)};
+            for (int i = 0; i < 3; i++) root.findViewWithTag("row" + i).setOnClickListener(new Row(root, selected, i));
+            mark(root, selected[0]);
+            root.findViewWithTag("cancel").setOnClickListener(new Confirm(a, d, null));
+            root.findViewWithTag("confirm").setOnClickListener(new Confirm(a, d, selected));
+            d.show();
+            if (d.getWindow() != null) {
+                int w = (int) (a.getResources().getDisplayMetrics().widthPixels * 0.84f);
+                d.getWindow().setLayout(w, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            }
+        }
+
+        static final class Row implements View.OnClickListener {
+            final View root; final int[] selected; final int idx;
+            Row(View root, int[] selected, int idx) { this.root = root; this.selected = selected; this.idx = idx; }
+            @Override public void onClick(View r) { selected[0] = idx; mark(root, idx); }
+        }
+
+        /** selected == null — «Отмена». */
+        static final class Confirm implements View.OnClickListener {
+            final Activity a; final android.app.Dialog d; final int[] selected;
+            Confirm(Activity a, android.app.Dialog d, int[] selected) { this.a = a; this.d = d; this.selected = selected; }
+            @Override public void onClick(View c) {
+                d.dismiss();
+                if (selected == null || selected[0] == Ui.themeMode(a)) return;
+                Ui.setThemeMode(a, selected[0]);
+                a.recreate();
+            }
+        }
+
+        static void mark(View root, int idx) {
+            for (int i = 0; i < 3; i++) {
+                View c = root.findViewWithTag("check" + i);
+                if (c != null) c.setVisibility(i == idx ? View.VISIBLE : View.INVISIBLE);
+            }
+        }
+    }
+
     static final class Toggle implements View.OnClickListener {
         final Activity a;
         final View sw;
@@ -70,6 +134,7 @@ public final class DebugToggle {
             boolean on = !DebugLog.isEnabled();
             DebugLog.setEnabled(on);
             sw.setActivated(on);
+            ServiceForeground.onDebugChanged();
             if (on) Toast.makeText(a, str(a, "hmod_debug_on", DebugLog.dirPath()), Toast.LENGTH_LONG).show();
         }
     }

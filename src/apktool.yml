@@ -8,7 +8,7 @@ sdkInfo:
   targetSdkVersion: 31
 versionInfo:
   versionCode: 216
-  versionName: "1.4.1"
+  versionName: "1.5.0"
 resourcesInfo:
   packageId: 127
 doNotCompress:

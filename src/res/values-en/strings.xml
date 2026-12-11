@@ -155,4 +155,8 @@
     <string name="hmod_debug_share">Send log</string>
     <string name="hmod_debug_empty">Log is empty</string>
     <string name="hmod_debug_zip_fail">Could not create the archive</string>
+    <string name="hmod_theme">Theme</string>
+    <string name="hmod_theme_system">System</string>
+    <string name="hmod_theme_light">Light</string>
+    <string name="hmod_theme_dark">Dark</string>
 </resources>

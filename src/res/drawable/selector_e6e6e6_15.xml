@@ -3,16 +3,16 @@
   xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="false">
         <shape>
-            <stroke android:width="0.6700001dp" android:color="#ffe6e6e6" />
+            <stroke android:width="0.6700001dp" android:color="@color/hmod_surface_pressed" />
             <corners android:radius="15.0dp" />
-            <solid android:color="#fff" />
+            <solid android:color="@color/hmod_surface" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape>
-            <stroke android:width="0.6700001dp" android:color="#ffe6e6e6" />
+            <stroke android:width="0.6700001dp" android:color="@color/hmod_surface_pressed" />
             <corners android:radius="15.0dp" />
-            <solid android:color="#ffeaeced" />
+            <solid android:color="@color/hmod_surface_pressed" />
         </shape>
     </item>
 </selector>

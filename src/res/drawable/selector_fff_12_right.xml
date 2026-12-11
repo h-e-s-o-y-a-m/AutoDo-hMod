@@ -4,7 +4,7 @@
     <item android:state_pressed="false">
         <shape>
             <corners android:topLeftRadius="@dimen/al_wdh_size_0dp" android:topRightRadius="@dimen/al_wdh_size_0dp" android:bottomLeftRadius="@dimen/al_wdh_size_0dp" android:bottomRightRadius="@dimen/al_wdh_size_12dp" />
-            <solid android:color="#fff" />
+            <solid android:color="@color/hmod_surface" />
         </shape>
     </item>
     <item android:state_pressed="true">

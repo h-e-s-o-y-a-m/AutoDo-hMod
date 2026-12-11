@@ -978,7 +978,8 @@
     invoke-static {p0, p1}, Lcom/igrs/statusBar/StatusBarCompat;->translucentStatusBar(Landroidx/appcompat/app/AppCompatActivity;Z)V
 
     .line 64
-    invoke-static {p0}, Lcom/igrs/statusBar/StatusBarCompat;->cancelLightStatusBar(Landroidx/appcompat/app/AppCompatActivity;)V
+    # hmod: значки статус-бара по теме (тёмные на светлой заставке)
+    invoke-static {p0}, Lcom/igrs/fix/Ui;->statusBar(Landroid/app/Activity;)V
 
     const p1, 0x7f0b001f
 

@@ -3,5 +3,5 @@
   xmlns:android="http://schemas.android.com/apk/res/android">
     <com.igrs.freelink.view.TitleView android:id="@id/titleView" android:layout_width="match_parent" android:layout_height="wrap_content" />
     <com.github.barteksc.pdfviewer.PDFView android:id="@id/pdfView" android:layout_width="match_parent" android:layout_height="match_parent" />
-    <TextView android:textColor="#a1a1a1" android:gravity="center_horizontal" android:layout_gravity="center" android:id="@id/txt_nothing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="200.0dp" android:text="@string/hmod_no_content" android:drawableTop="@drawable/ic_404" android:drawablePadding="20.0dp" />
+    <TextView android:textColor="@color/color_999999" android:gravity="center_horizontal" android:layout_gravity="center" android:id="@id/txt_nothing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="200.0dp" android:text="@string/hmod_no_content" android:drawableTop="@drawable/ic_404" android:drawablePadding="20.0dp" />
 </LinearLayout>

@@ -579,6 +579,9 @@
     # hmod: режим «Отладка подключения»
     invoke-static {p0}, Lcom/igrs/fix/DebugLog;->init(Landroid/content/Context;)V
 
+    # hmod: тема (как в системе / светлая / тёмная)
+    invoke-static {p0}, Lcom/igrs/fix/Ui;->applyTheme(Landroid/content/Context;)V
+
     .line 194
     invoke-static {}, Lcom/igrs/p2p/P2pServiceManager;->getInstance()Lcom/igrs/p2p/P2pServiceManager;
 

@@ -464,43 +464,10 @@
 .end method
 
 .method public static setStatusTransparent_b(Landroid/app/Activity;)V
-    .locals 2
+    .locals 0
 
-    .line 339
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object v0
-
-    const/16 v1, 0x500
-
-    .line 342
-    invoke-virtual {v0, v1}, Landroid/view/View;->setSystemUiVisibility(I)V
-
-    .line 344
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/Window;->setStatusBarColor(I)V
-
-    .line 346
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object p0
-
-    const/16 v0, 0x2400
-
-    invoke-virtual {p0, v0}, Landroid/view/View;->setSystemUiVisibility(I)V
+    # hmod: тёмные значки статус-бара только в светлой теме
+    invoke-static {p0}, Lcom/igrs/fix/Ui;->statusBar(Landroid/app/Activity;)V
 
     return-void
 .end method

@@ -6246,4 +6246,15 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">0.5dp</item>
     </style>
+    <style name="HmodWindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/hmod_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/hmod_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/hmod_pop_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/hmod_pop_exit</item>
+    </style>
+    <style name="Theme.Hmod" parent="@style/Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowAnimationStyle">@style/HmodWindowAnim</item>
+        <item name="colorAccent">@color/color_0054A6</item>
+        <item name="android:windowBackground">@color/system_bg</item>
+    </style>
 </resources>

@@ -2,22 +2,22 @@
 <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/shape_fff_12" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <TextView android:textSize="18.0sp" android:textColor="#ff191919" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/update_apk" />
+        <TextView android:textSize="18.0sp" android:textColor="@color/color_191919" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/update_apk" />
         <ScrollView android:layout_width="255.0dp" android:layout_height="162.0dp" android:layout_marginTop="15.0dp" android:layout_marginBottom="15.0dp" android:layout_marginStart="32.0dp" android:layout_marginEnd="32.0dp">
             <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
                 <ImageView android:visibility="gone" android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginBottom="16.0dp" android:src="@drawable/ic_software" />
-                <TextView android:textSize="15.0sp" android:textColor="#191919" android:id="@id/txt_version_code" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                <TextView android:textSize="15.0sp" android:textColor="#191919" android:id="@id/txt_version_code_new" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="15.0sp" android:textColor="@color/color_191919" android:id="@id/txt_version_code" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="15.0sp" android:textColor="@color/color_191919" android:id="@id/txt_version_code_new" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                 <RelativeLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="16.0dp" android:layout_weight="1.0">
-                    <TextView android:textSize="13.0sp" android:textColor="#ff666666" android:id="@id/txt_version_des" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:id="@id/txt_version_des" android:layout_width="wrap_content" android:layout_height="wrap_content" />
                 </RelativeLayout>
             </LinearLayout>
         </ScrollView>
-        <View android:background="#ededed" android:layout_width="match_parent" android:layout_height="1.0dp" />
+        <View android:background="@color/color_EDEDED" android:layout_width="match_parent" android:layout_height="1.0dp" />
         <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="64.0dp">
-            <TextView android:textSize="17.0sp" android:textColor="#0054a6" android:gravity="center" android:id="@id/cancelButton" android:background="@drawable/selector_fff_12_left" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="64.0dp" android:text="@string/cancel" android:layout_weight="1.0" />
-            <View android:background="#ededed" android:layout_width="1.0dp" android:layout_height="64.0dp" />
-            <TextView android:textSize="17.0sp" android:textColor="#0054a6" android:gravity="center" android:id="@id/confirmButton" android:background="@drawable/selector_fff_12_right" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="64.0dp" android:text="@string/update" android:layout_weight="1.0" />
+            <TextView android:textSize="17.0sp" android:textColor="@color/color_0054A6" android:gravity="center" android:id="@id/cancelButton" android:background="@drawable/selector_fff_12_left" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="64.0dp" android:text="@string/cancel" android:layout_weight="1.0" />
+            <View android:background="@color/color_EDEDED" android:layout_width="1.0dp" android:layout_height="64.0dp" />
+            <TextView android:textSize="17.0sp" android:textColor="@color/color_0054A6" android:gravity="center" android:id="@id/confirmButton" android:background="@drawable/selector_fff_12_right" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="64.0dp" android:text="@string/update" android:layout_weight="1.0" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

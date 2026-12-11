@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#ffffff" />
+    <solid android:color="@color/hmod_surface" />
     <corners android:topLeftRadius="@dimen/al_wdh_size_0dp" android:topRightRadius="@dimen/al_wdh_size_0dp" android:bottomLeftRadius="@dimen/al_wdh_size_0dp" android:bottomRightRadius="@dimen/al_wdh_size_8dp" />
 </shape>
