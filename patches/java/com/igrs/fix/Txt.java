@@ -24,6 +24,10 @@ public final class Txt {
             case "stats_fps": return ru ? "Кадры/с" : "FPS";
             case "mbit": return ru ? "Мбит/с" : "Mbps";
             case "tile_label": return "AutoDo hMod";
+            case "wifi_touch": return ru ? "Касания по Wi-Fi (эксперимент)" : "Touch over Wi-Fi (experiment)";
+            case "wifi_touch_off": return ru ? "Выключено" : "Off";
+            case "wifi_touch_v": return ru ? "Вариант " : "Variant ";
+            case "wifi_touch_hint": return ru ? "Применится при следующем подключении. Если машина не подключается, выключите" : "Applies on next connection. If the car won't connect, turn it off";
             default: return key;
         }
     }

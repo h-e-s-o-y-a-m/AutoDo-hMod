@@ -29,7 +29,7 @@
 .method constructor <init>(Landroid/app/Activity;Landroid/app/Dialog;[I)V
     .locals 0
 
-    .line 110
+    .line 119
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/igrs/fix/DebugToggle$ThemeClick$Confirm;->a:Landroid/app/Activity;
@@ -46,12 +46,12 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 112
+    .line 121
     iget-object p1, p0, Lcom/igrs/fix/DebugToggle$ThemeClick$Confirm;->d:Landroid/app/Dialog;
 
     invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
-    .line 113
+    .line 122
     iget-object p1, p0, Lcom/igrs/fix/DebugToggle$ThemeClick$Confirm;->selected:[I
 
     if-eqz p1, :cond_1
@@ -70,7 +70,7 @@
 
     goto :goto_0
 
-    .line 114
+    .line 123
     :cond_0
     iget-object p1, p0, Lcom/igrs/fix/DebugToggle$ThemeClick$Confirm;->a:Landroid/app/Activity;
 
@@ -80,15 +80,15 @@
 
     invoke-static {p1, v0}, Lcom/igrs/fix/Ui;->setThemeMode(Landroid/content/Context;I)V
 
-    .line 115
+    .line 124
     iget-object p1, p0, Lcom/igrs/fix/DebugToggle$ThemeClick$Confirm;->a:Landroid/app/Activity;
 
     invoke-virtual {p1}, Landroid/app/Activity;->recreate()V
 
-    .line 116
+    .line 125
     return-void
 
-    .line 113
+    .line 122
     :cond_1
     :goto_0
     return-void

@@ -27,7 +27,7 @@
 .method constructor <init>(Landroid/app/Activity;Landroid/view/View;)V
     .locals 0
 
-    .line 131
+    .line 140
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/igrs/fix/DebugToggle$Toggle;->a:Landroid/app/Activity;
@@ -42,27 +42,27 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 134
+    .line 143
     invoke-static {}, Lcom/igrs/fix/DebugLog;->isEnabled()Z
 
     move-result p1
 
-    .line 135
+    .line 144
     const/4 v0, 0x1
 
     xor-int/2addr p1, v0
 
     invoke-static {p1}, Lcom/igrs/fix/DebugLog;->setEnabled(Z)V
 
-    .line 136
+    .line 145
     iget-object v1, p0, Lcom/igrs/fix/DebugToggle$Toggle;->sw:Landroid/view/View;
 
     invoke-virtual {v1, p1}, Landroid/view/View;->setActivated(Z)V
 
-    .line 137
+    .line 146
     invoke-static {}, Lcom/igrs/fix/ServiceForeground;->onDebugChanged()V
 
-    .line 138
+    .line 147
     if-eqz p1, :cond_0
 
     iget-object p1, p0, Lcom/igrs/fix/DebugToggle$Toggle;->a:Landroid/app/Activity;
@@ -87,7 +87,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 139
+    .line 148
     :cond_0
     return-void
 .end method

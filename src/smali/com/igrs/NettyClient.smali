@@ -2082,6 +2082,11 @@
 
     move-result v4
 
+    # hmod: эксперимент «Касания по Wi-Fi» подменяет способ управления (по умолчанию выключен)
+    invoke-static {v4}, Lcom/igrs/fix/WifiTouch;->controlType(I)I
+
+    move-result v4
+
     iput v4, p0, Lcom/igrs/NettyClient;->controlType:I
 
     .line 357

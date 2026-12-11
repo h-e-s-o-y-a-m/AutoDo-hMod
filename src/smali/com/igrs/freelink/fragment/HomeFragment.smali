@@ -1025,6 +1025,9 @@
 .method public checkState()Z
     .locals 10
 
+    # hmod: сбросить устаревшую «машина подключена по Bluetooth», если звук уже отключён
+    invoke-static {}, Lcom/igrs/fix/A2dpCheck;->validate()V
+
     .line 483
     iget-object v0, p0, Lcom/igrs/freelink/fragment/HomeFragment;->TAG:Ljava/lang/String;
 

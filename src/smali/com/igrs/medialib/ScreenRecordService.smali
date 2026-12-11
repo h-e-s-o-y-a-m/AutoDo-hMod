@@ -2129,6 +2129,13 @@
 
     if-eqz v0, :cond_2
 
+    # hmod: перезапуск кодировщика только при смене ориентации, размера или поворота экрана
+    invoke-static {p0, p1}, Lcom/igrs/fix/ConfigGate;->needRestart(Landroid/app/Service;Landroid/content/res/Configuration;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
     const-string v0, "ScreenRecordService"
 
     .line 654
