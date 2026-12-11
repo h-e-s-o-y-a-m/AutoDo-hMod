@@ -28,7 +28,7 @@ public final class ServiceForeground {
     private static final String CHANNEL = "hmod_service";
     private static final int ID = 7302;
     static final String ACTION_DISCONNECT = "com.igrs.auto.fix.HMOD_DISCONNECT";
-    private static final long STATS_MS = 2000;
+    private static final long STATS_MS = 5000;
 
     private static volatile Service service;
     private static volatile boolean connected;
@@ -113,7 +113,12 @@ public final class ServiceForeground {
                 try {
                     DebugLog.event("отключение из уведомления");
                     MyApplication app = MyApplication.getInstance();
-                    if (app == null || app.getCurrent_device() == null) return;
+                    if (app == null || app.getCurrent_device() == null) {
+                        // приложение уже отключилось, а уведомление отстало — убираем кнопку
+                        DebugLog.event("отключать нечего: устройство уже сброшено");
+                        setConnected(false);
+                        return;
+                    }
                     app.setOperate_device(null);
                     Common.isMyStopScreenCapture = true;
                     app.setCurrent_device(null);

@@ -54,35 +54,45 @@
 
     goto :goto_0
 
-    .line 117
+    .line 122
     :cond_0
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/igrs/freelink/MyApplication;->setOperate_device(Lcom/igrs/freelink/entity/Device;)V
 
-    .line 118
+    .line 123
     const/4 v2, 0x1
 
     sput-boolean v2, Lcom/igrs/util/Common;->isMyStopScreenCapture:Z
 
-    .line 119
+    .line 124
     invoke-virtual {v0, v1}, Lcom/igrs/freelink/MyApplication;->setCurrent_device(Lcom/igrs/freelink/entity/Device;)V
+
+    .line 127
+    goto :goto_1
+
+    .line 118
+    :cond_1
+    :goto_0
+    const-string v0, "\u043e\u0442\u043a\u043b\u044e\u0447\u0430\u0442\u044c \u043d\u0435\u0447\u0435\u0433\u043e: \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0443\u0436\u0435 \u0441\u0431\u0440\u043e\u0448\u0435\u043d\u043e"
+
+    invoke-static {v0}, Lcom/igrs/fix/DebugLog;->event(Ljava/lang/String;)V
+
+    .line 119
+    const/4 v0, 0x0
+
+    invoke-static {v0}, Lcom/igrs/fix/ServiceForeground;->setConnected(Z)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 122
-    goto :goto_1
-
-    .line 116
-    :cond_1
-    :goto_0
+    .line 120
     return-void
 
-    .line 120
+    .line 125
     :catchall_0
     move-exception v0
 
-    .line 121
+    .line 126
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -103,7 +113,7 @@
 
     invoke-static {v0}, Lcom/igrs/fix/DebugLog;->event(Ljava/lang/String;)V
 
-    .line 123
+    .line 128
     :goto_1
     return-void
 .end method

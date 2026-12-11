@@ -67,7 +67,7 @@
         <service android:exported="false" android:name="com.igrs.freelink.service.RuntimeInfoService"/>
         <service android:enabled="true" android:exported="false" android:name="com.igrs.freelink.service.KeepAliveService"/>
         <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|uiMode|screenSize" android:exported="false" android:launchMode="singleTask" android:name="com.igrs.freelink.MainActivity" android:screenOrientation="portrait"/>
-        <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.igrs.freelink.DevicesListActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|uiMode|screenSize" android:exported="false" android:name="com.igrs.freelink.DevicesListActivity" android:screenOrientation="portrait"/>
         <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|screenSize" android:exported="true" android:name="com.igrs.freelink.LauncherActivity" android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
