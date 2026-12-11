@@ -152,4 +152,7 @@
     <string name="hmod_debug_title">Connection debugging</string>
     <string name="hmod_debug_hint">Writes a detailed connection log for troubleshooting. Turn it on only for diagnostics: the log takes up space</string>
     <string name="hmod_debug_on">Debug log: %s</string>
+    <string name="hmod_debug_share">Send log</string>
+    <string name="hmod_debug_empty">Log is empty</string>
+    <string name="hmod_debug_zip_fail">Could not create the archive</string>
 </resources>

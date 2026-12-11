@@ -256,4 +256,7 @@
     <string name="hmod_debug_title">Отладка подключения</string>
     <string name="hmod_debug_hint">Записывает подробный журнал подключения к машине. Включайте только для диагностики: журнал занимает место</string>
     <string name="hmod_debug_on">Журнал отладки: %s</string>
+    <string name="hmod_debug_share">Отправить журнал</string>
+    <string name="hmod_debug_empty">Журнал пуст</string>
+    <string name="hmod_debug_zip_fail">Не удалось собрать архив</string>
 </resources>

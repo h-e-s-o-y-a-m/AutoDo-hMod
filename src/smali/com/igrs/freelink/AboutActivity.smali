@@ -498,7 +498,9 @@
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
     # autodofix: под надписью «Текущая версия» только номер, без повтора слова «Версия»
-    const-string v2, "1.4"
+    invoke-static {p0}, Lcom/igrs/fix/Updater;->currentVersion(Landroid/app/Activity;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

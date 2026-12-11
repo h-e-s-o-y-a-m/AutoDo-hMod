@@ -12,9 +12,9 @@
 
 .field public static final FLAVOR:Ljava/lang/String; = "fx11"
 
-.field public static final VERSION_CODE:I = 0xd7
+.field public static final VERSION_CODE:I = 0xd8
 
-.field public static final VERSION_NAME:Ljava/lang/String; = "1.4"
+.field public static final VERSION_NAME:Ljava/lang/String; = "1.4.1"
 
 .field public static final isSink:Z = true
 

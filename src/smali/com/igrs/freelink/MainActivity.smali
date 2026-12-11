@@ -458,6 +458,9 @@
     invoke-direct {p0}, Lcom/igrs/freelink/MainActivity;->startBaseService()V
 
     :goto_0
+    # hmod: тихая проверка обновлений, не чаще раза в сутки
+    invoke-static {p0}, Lcom/igrs/fix/Updater;->autoCheck(Landroid/app/Activity;)V
+
     return-void
 .end method
 

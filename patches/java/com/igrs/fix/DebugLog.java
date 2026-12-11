@@ -29,8 +29,8 @@ import java.util.Set;
  *  - debug-*.log: все строки L.* (включая D/V), события сессии, снимки состояния
  *    (Bluetooth и профиль HID, устройства ввода, Wi-Fi, настройки приложения);
  *  - System.out / System.err процесса (стеки printStackTrace) — в тот же debug-*.log;
- *  - logcat-*.log: logcat своего процесса. На прошивках, где log.tag=S (Honor),
- *    обычный android.util.Log глушится, и этот файл остаётся пустым.
+ *  - logcat-*.log: logcat своего процесса. На прошивках с persist.log.tag=S (Honor)
+ *    обычный android.util.Log почти весь глушится, в файл попадает только часть строк.
  * Забрать: adb pull /sdcard/Android/data/com.igrs.auto.fix/files/hmod_debug
  */
 public final class DebugLog {

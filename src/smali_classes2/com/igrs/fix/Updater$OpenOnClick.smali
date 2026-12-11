@@ -27,7 +27,7 @@
 .method constructor <init>(Landroid/app/Activity;Ljava/lang/String;)V
     .locals 0
 
-    .line 82
+    .line 97
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/igrs/fix/Updater$OpenOnClick;->a:Landroid/app/Activity;
@@ -42,7 +42,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 0
 
-    .line 83
+    .line 98
     iget-object p1, p0, Lcom/igrs/fix/Updater$OpenOnClick;->a:Landroid/app/Activity;
 
     iget-object p2, p0, Lcom/igrs/fix/Updater$OpenOnClick;->url:Ljava/lang/String;

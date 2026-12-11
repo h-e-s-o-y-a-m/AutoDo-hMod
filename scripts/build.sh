@@ -27,6 +27,10 @@ cp build/helper/dec/smali/com/igrs/fix/*.smali src/smali_classes2/com/igrs/fix/
 
 # 2. Сборка, выравнивание, подпись
 apktool b src -o build/unsigned.apk
+# Только arm64: 32-битные библиотеки (armeabi-v7a, ~6 МБ) вырезаются. ALL_ABI=1 — оставить обе.
+if [ "${ALL_ABI:-0}" != "1" ]; then
+    zip -q -d build/unsigned.apk 'lib/armeabi-v7a/*'
+fi
 "$BT/zipalign" -f -p 4 build/unsigned.apk build/aligned.apk
 mkdir -p keystore
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -alias autodo -keyalg RSA -keysize 2048 \

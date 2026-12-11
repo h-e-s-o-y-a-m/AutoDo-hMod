@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/igrs/fix/Updater$Fetch;)V
     .locals 0
 
-    .line 76
+    .line 91
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/igrs/fix/Updater$Deliver;->f:Lcom/igrs/fix/Updater$Fetch;
@@ -36,9 +36,9 @@
 
 # virtual methods
 .method public run()V
-    .locals 4
+    .locals 5
 
-    .line 77
+    .line 92
     iget-object v0, p0, Lcom/igrs/fix/Updater$Deliver;->f:Lcom/igrs/fix/Updater$Fetch;
 
     iget-object v0, v0, Lcom/igrs/fix/Updater$Fetch;->a:Landroid/app/Activity;
@@ -55,7 +55,11 @@
 
     iget-object v3, v3, Lcom/igrs/fix/Updater$Fetch;->notes:Ljava/lang/String;
 
-    invoke-static {v0, v1, v2, v3}, Lcom/igrs/fix/Updater;->onResult(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    iget-object v4, p0, Lcom/igrs/fix/Updater$Deliver;->f:Lcom/igrs/fix/Updater$Fetch;
+
+    iget-boolean v4, v4, Lcom/igrs/fix/Updater$Fetch;->quiet:Z
+
+    invoke-static {v0, v1, v2, v3, v4}, Lcom/igrs/fix/Updater;->onResult(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
     return-void
 .end method

@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="h">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/build/helper/h.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -31,15 +31,30 @@ public final class Updater {
 
     public static void check(final Activity a) {
         toast(a, ru() ? "Проверяю обновления…" : "Checking for updates…");
-        new Thread(new Fetch(a), "hmod-update").start();
+        new Thread(new Fetch(a, false), "hmod-update").start();
+    }
+
+    private static final long DAY_MS = 24L * 60 * 60 * 1000;
+
+    /** При запуске главного экрана: не чаще раза в сутки, молча; диалог только если есть новая версия. */
+    public static void autoCheck(Activity a) {
+        try {
+            android.content.SharedPreferences p = a.getSharedPreferences("hmod", 0);
+            long now = System.currentTimeMillis();
+            if (now - p.getLong("update_checked", 0) < DAY_MS) return;
+            p.edit().putLong("update_checked", now).apply();
+            new Thread(new Fetch(a, true), "hmod-update").start();
+        } catch (Throwable ignored) {
+        }
     }
 
     /** Фоновый запрос к GitHub API; результат отдаётся в главный поток. */
     static final class Fetch implements Runnable {
         final Activity a;
+        final boolean quiet;
         String tag, url, notes;
 
-        Fetch(Activity a) { this.a = a; }
+        Fetch(Activity a, boolean quiet) { this.a = a; this.quiet = quiet; }
 
         @Override public void run() {
             try {
@@ -74,7 +89,7 @@ public final class Updater {
     static final class Deliver implements Runnable {
         final Fetch f;
         Deliver(Fetch f) { this.f = f; }
-        @Override public void run() { onResult(f.a, f.tag, f.url, f.notes); }
+        @Override public void run() { onResult(f.a, f.tag, f.url, f.notes, f.quiet); }
     }
 
     static final class OpenOnClick implements android.content.DialogInterface.OnClickListener {
@@ -83,15 +98,15 @@ public final class Updater {
         @Override public void onClick(android.content.DialogInterface d, int w) { open(a, url); }
     }
 
-    static void onResult(Activity a, String tag, String url, String notes) {
+    static void onResult(Activity a, String tag, String url, String notes, boolean quiet) {
         if (a.isFinishing() || a.isDestroyed()) return;
         if (tag == null) {
-            open(a, RELEASES_PAGE);
+            if (!quiet) open(a, RELEASES_PAGE);
             return;
         }
         String current = currentVersion(a);
         if (compare(tag, current) <= 0) {
-            toast(a, (ru() ? "Установлена последняя версия " : "You have the latest version ") + current);
+            if (!quiet) toast(a, (ru() ? "Установлена последняя версия " : "You have the latest version ") + current);
             return;
         }
         String msg = (ru() ? "Сейчас установлена " : "Installed: ") + current
@@ -105,7 +120,7 @@ public final class Updater {
                 .show();
     }
 
-    static String currentVersion(Activity a) {
+    public static String currentVersion(Activity a) {
         try {
             return a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName;
         } catch (Throwable t) {
