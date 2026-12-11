@@ -446,6 +446,8 @@
 
     move-result-object p1
 
+    invoke-static {p1}, Lcom/igrs/fix/EncoderTuning;->apply(Landroid/media/MediaFormat;)V
+
     const-string p2, "color-format"
 
     const v3, 0x7f000789

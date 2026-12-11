@@ -199,8 +199,11 @@
 
     const/high16 v1, 0x4000000
 
+    # autodofix: SO_SNDBUF 512 KB вместо 64 МБ — меньше устаревших кадров в очереди
+    const/high16 v4, 0x80000
+
     .line 109
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v4
 

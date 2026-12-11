@@ -132,6 +132,14 @@
 .method public static d(Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
 
+    # autodofix: D/V не идут ни в logcat, ни в файл, пока isDebug выключен
+    sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
+
+    if-nez v0, :autodofix_d_on
+
+    return-void
+
+    :autodofix_d_on
     # AutoDoFix: маскируем пароли до logcat и файлов логов
     invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
 
@@ -1109,6 +1117,14 @@
 .method public static v(Ljava/lang/String;Ljava/lang/String;)V
     .locals 1
 
+    # autodofix: D/V не идут ни в logcat, ни в файл, пока isDebug выключен
+    sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
+
+    if-nez v0, :autodofix_v_on
+
+    return-void
+
+    :autodofix_v_on
     # AutoDoFix: маскируем пароли до logcat и файлов логов
     invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
 
@@ -1175,97 +1191,22 @@
 .end method
 
 .method public static writeFile(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 3
+    .locals 1
 
     # AutoDoFix: маскируем пароли до logcat и файлов логов
     invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 242
+    # autodofix: запись через один фоновый писатель (com.igrs.fix.LogFile)
     sget-boolean v0, Lcom/igrs/common/L;->isSave:Z
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :autodofix_skip
 
-    .line 243
     sget-object v0, Lcom/igrs/common/L;->tempFilePath:Ljava/lang/String;
 
-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    invoke-static {v0, p0, p1}, Lcom/igrs/fix/LogFile;->write(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    return-void
-
-    .line 247
-    :cond_0
-    :try_start_0
-    new-instance v0, Ljava/text/SimpleDateFormat;
-
-    const-string v1, "yyyy-MM-dd HH:mm:ss.SSS"
-
-    invoke-direct {v0, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
-
-    new-instance v1, Ljava/util/Date;
-
-    invoke-direct {v1}, Ljava/util/Date;-><init>()V
-
-    invoke-virtual {v0, v1}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 248
-    sget-object v1, Lcom/igrs/common/L;->logCache:Ljava/util/List;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v2, " "
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    const-string v0, ":"
-
-    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-interface {v1, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 249
-    invoke-static {}, Lcom/igrs/common/L;->logToFileIfNeed()V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    goto :goto_0
-
-    :catch_0
-    move-exception p0
-
-    .line 251
-    invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
-
-    :cond_1
-    :goto_0
+    :autodofix_skip
     return-void
 .end method

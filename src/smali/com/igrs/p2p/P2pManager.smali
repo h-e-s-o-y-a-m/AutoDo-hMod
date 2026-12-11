@@ -419,7 +419,7 @@
 
     invoke-direct {p2, v0}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
 
-    invoke-static {p2}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+    invoke-static {p2}, Lcom/igrs/fix/LogFile;->shortTrace(Ljava/lang/Throwable;)Ljava/lang/String;
 
     move-result-object p2
 
@@ -785,7 +785,7 @@
 
     invoke-direct {v1}, Ljava/lang/Exception;-><init>()V
 
-    invoke-static {v1}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/igrs/fix/LogFile;->shortTrace(Ljava/lang/Throwable;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -1044,7 +1044,7 @@
 
     invoke-direct {v3, v4}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
 
-    invoke-static {v3}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+    invoke-static {v3}, Lcom/igrs/fix/LogFile;->shortTrace(Ljava/lang/Throwable;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -1414,7 +1414,7 @@
 
     invoke-direct {v1}, Ljava/lang/Exception;-><init>()V
 
-    invoke-static {v1}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/igrs/fix/LogFile;->shortTrace(Ljava/lang/Throwable;)Ljava/lang/String;
 
     move-result-object v1
 

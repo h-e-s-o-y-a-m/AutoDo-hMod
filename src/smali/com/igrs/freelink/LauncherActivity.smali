@@ -364,6 +364,13 @@
     :goto_0
     iget-object v2, v0, Lcom/igrs/freelink/LauncherActivity;->PERMISSIONS:[Ljava/lang/String;
 
+    # autodofix: без SMS/MMS/WAP push — приложению они не нужны
+    invoke-static {v2}, Lcom/igrs/fix/PermFilter;->filter([Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v2
+
+    iput-object v2, v0, Lcom/igrs/freelink/LauncherActivity;->PERMISSIONS:[Ljava/lang/String;
+
     array-length v3, v2
 
     const/4 v4, 0x0

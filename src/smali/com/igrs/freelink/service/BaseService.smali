@@ -1411,7 +1411,7 @@
 
     invoke-direct {v4}, Ljava/lang/Exception;-><init>()V
 
-    invoke-static {v4}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+    invoke-static {v4}, Lcom/igrs/fix/LogFile;->shortTrace(Ljava/lang/Throwable;)Ljava/lang/String;
 
     move-result-object v4
 

@@ -11,3 +11,4 @@ keystore/
 # Логи с девайса (содержат данные устройства)
 devlogs/
 .DS_Store
+__pycache__/

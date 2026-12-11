@@ -1086,6 +1086,9 @@
 .method public declared-synchronized setCurrent_device(Lcom/igrs/freelink/entity/Device;)V
     .locals 3
 
+    # autodofix: Wi-Fi без энергосбережения на время сессии с машиной
+    invoke-static {p0, p1}, Lcom/igrs/fix/SessionLocks;->onDevice(Landroid/content/Context;Ljava/lang/Object;)V
+
     const-string v0, "MyApplication----------setCurrent_device  current_device:"
 
     monitor-enter p0
@@ -1144,7 +1147,7 @@
     invoke-direct {v1, v2}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
 
     .line 105
-    invoke-static {v1}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/igrs/fix/LogFile;->shortTrace(Ljava/lang/Throwable;)Ljava/lang/String;
 
     move-result-object v1
 

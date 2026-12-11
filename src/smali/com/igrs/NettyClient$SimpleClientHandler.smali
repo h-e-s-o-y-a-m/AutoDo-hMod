@@ -963,30 +963,9 @@
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    .line 488
-    :goto_0
-    invoke-interface {p1}, Lio/netty/channel/ChannelHandlerContext;->channel()Lio/netty/channel/Channel;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Lio/netty/channel/Channel;->isWritable()Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    iget-object v0, p0, Lcom/igrs/NettyClient$SimpleClientHandler;->this$0:Lcom/igrs/NettyClient;
-
-    invoke-static {v0}, Lcom/igrs/NettyClient;->access$200(Lcom/igrs/NettyClient;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    goto :goto_0
+    # autodofix: убран busy-wait while(!isWritable) — Netty сам буферизует запись
 
     .line 491
-    :cond_0
     iget-object p1, p0, Lcom/igrs/NettyClient$SimpleClientHandler;->this$0:Lcom/igrs/NettyClient;
 
     invoke-virtual {p1}, Lcom/igrs/NettyClient;->sendSys()V
