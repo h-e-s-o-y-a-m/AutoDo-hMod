@@ -1198,6 +1198,9 @@
 
     move-result-object p1
 
+    # hmod: копия строки в журнал отладки, если он включён
+    invoke-static {p0, p1}, Lcom/igrs/fix/DebugLog;->write(Ljava/lang/String;Ljava/lang/String;)V
+
     # autodofix: запись через один фоновый писатель (com.igrs.fix.LogFile)
     sget-boolean v0, Lcom/igrs/common/L;->isSave:Z
 

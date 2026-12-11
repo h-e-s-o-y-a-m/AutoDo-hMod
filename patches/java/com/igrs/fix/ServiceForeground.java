@@ -53,6 +53,8 @@ public final class ServiceForeground {
         if (connected == c) return;
         connected = c;
         if (c) TouchProbe.reset();
+        DebugLog.event(c ? "машина подключена" : "машина отключена");
+        DebugLog.snapshot(c ? "подключение" : "отключение");
         Service s = service;
         if (s == null) return;
         try {

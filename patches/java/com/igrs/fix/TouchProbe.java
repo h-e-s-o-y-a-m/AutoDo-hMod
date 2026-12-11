@@ -18,6 +18,10 @@ public final class TouchProbe {
         try {
             if (type != 68) return;
             total++;
+            if (DebugLog.isEnabled()) {
+                DebugLog.event("TYPY_TOUCH #" + total + " len=" + (data == null ? -1 : data.length) + " " + hex(data, 64));
+                return;
+            }
             if (logged >= MAX_LOGGED) {
                 if (total % 500 == 0) L.i("hmod_touch", "TYPY_TOUCH всего пакетов: " + total);
                 return;

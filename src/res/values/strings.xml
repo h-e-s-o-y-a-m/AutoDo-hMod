@@ -315,4 +315,7 @@
     <string name="hmod_camera_title">Camera access needed</string>
     <string name="hmod_slogan_title">Smart driving, one tap away</string>
     <string name="hmod_slogan_sub">Your phone screen on the car display</string>
+    <string name="hmod_debug_title">Connection debugging</string>
+    <string name="hmod_debug_hint">Writes a detailed connection log for troubleshooting. Turn it on only for diagnostics: the log takes up space</string>
+    <string name="hmod_debug_on">Debug log: %s</string>
 </resources>

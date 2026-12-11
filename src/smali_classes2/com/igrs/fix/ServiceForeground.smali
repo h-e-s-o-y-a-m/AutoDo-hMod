@@ -26,7 +26,7 @@
 .method private static build(Landroid/content/Context;Z)Landroid/app/Notification;
     .locals 5
 
-    .line 66
+    .line 68
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
@@ -39,14 +39,14 @@
 
     move-result-object v0
 
-    .line 67
+    .line 69
     if-eqz v0, :cond_0
 
     const/high16 v1, 0x10200000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 68
+    .line 70
     :cond_0
     if-nez v0, :cond_1
 
@@ -63,7 +63,7 @@
 
     move-result-object v0
 
-    .line 70
+    .line 72
     :goto_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -81,7 +81,7 @@
 
     move-result v1
 
-    .line 71
+    .line 73
     if-nez v1, :cond_2
 
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
@@ -90,7 +90,7 @@
 
     iget v1, v1, Landroid/content/pm/ApplicationInfo;->icon:I
 
-    .line 72
+    .line 74
     :cond_2
     new-instance v2, Landroid/app/Notification$Builder;
 
@@ -98,19 +98,19 @@
 
     invoke-direct {v2, p0, v3}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 73
+    .line 75
     invoke-virtual {v2, v1}, Landroid/app/Notification$Builder;->setSmallIcon(I)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 74
+    .line 76
     const-string v1, "AutoDo hMod"
 
     invoke-virtual {p0, v1}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 75
+    .line 77
     if-eqz p1, :cond_3
 
     const-string p1, "\u041c\u0430\u0448\u0438\u043d\u0430 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
@@ -125,38 +125,38 @@
 
     move-result-object p0
 
-    .line 76
+    .line 78
     const/4 p1, 0x1
 
     invoke-virtual {p0, p1}, Landroid/app/Notification$Builder;->setOngoing(Z)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 77
+    .line 79
     const/4 v1, 0x0
 
     invoke-virtual {p0, v1}, Landroid/app/Notification$Builder;->setShowWhen(Z)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 78
+    .line 80
     invoke-virtual {p0, p1}, Landroid/app/Notification$Builder;->setOnlyAlertOnce(Z)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 79
+    .line 81
     const-string v1, "service"
 
     invoke-virtual {p0, v1}, Landroid/app/Notification$Builder;->setCategory(Ljava/lang/String;)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 80
+    .line 82
     if-eqz v0, :cond_4
 
     invoke-virtual {p0, v0}, Landroid/app/Notification$Builder;->setContentIntent(Landroid/app/PendingIntent;)Landroid/app/Notification$Builder;
 
-    .line 81
+    .line 83
     :cond_4
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -166,7 +166,7 @@
 
     invoke-virtual {p0, p1}, Landroid/app/Notification$Builder;->setForegroundServiceBehavior(I)Landroid/app/Notification$Builder;
 
-    .line 82
+    .line 84
     :cond_5
     invoke-virtual {p0}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
 
@@ -196,15 +196,41 @@
 
     .line 56
     :cond_1
-    sget-object v0, Lcom/igrs/fix/ServiceForeground;->service:Landroid/app/Service;
+    if-eqz p0, :cond_2
+
+    const-string v0, "\u043c\u0430\u0448\u0438\u043d\u0430 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
+
+    goto :goto_0
+
+    :cond_2
+    const-string v0, "\u043c\u0430\u0448\u0438\u043d\u0430 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
+
+    :goto_0
+    invoke-static {v0}, Lcom/igrs/fix/DebugLog;->event(Ljava/lang/String;)V
 
     .line 57
-    if-nez v0, :cond_2
+    if-eqz p0, :cond_3
+
+    const-string v0, "\u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435"
+
+    goto :goto_1
+
+    :cond_3
+    const-string v0, "\u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435"
+
+    :goto_1
+    invoke-static {v0}, Lcom/igrs/fix/DebugLog;->snapshot(Ljava/lang/String;)V
+
+    .line 58
+    sget-object v0, Lcom/igrs/fix/ServiceForeground;->service:Landroid/app/Service;
+
+    .line 59
+    if-nez v0, :cond_4
 
     return-void
 
-    .line 59
-    :cond_2
+    .line 61
+    :cond_4
     :try_start_0
     const-string v1, "notification"
 
@@ -214,8 +240,8 @@
 
     check-cast v1, Landroid/app/NotificationManager;
 
-    .line 60
-    if-eqz v1, :cond_3
+    .line 62
+    if-eqz v1, :cond_5
 
     invoke-static {v0, p0}, Lcom/igrs/fix/ServiceForeground;->build(Landroid/content/Context;Z)Landroid/app/Notification;
 
@@ -227,16 +253,16 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 62
-    :cond_3
-    goto :goto_0
+    .line 64
+    :cond_5
+    goto :goto_2
 
-    .line 61
+    .line 63
     :catchall_0
     move-exception p0
 
-    .line 63
-    :goto_0
+    .line 65
+    :goto_2
     return-void
 .end method
 

@@ -944,6 +944,9 @@
 
     invoke-virtual {p1, p0}, Lorg/greenrobot/eventbus/EventBus;->register(Ljava/lang/Object;)V
 
+    # hmod: переключатель «Отладка подключения»
+    invoke-static {p0}, Lcom/igrs/fix/DebugToggle;->attach(Landroid/app/Activity;)V
+
     return-void
 .end method
 

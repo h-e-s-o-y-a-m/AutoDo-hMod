@@ -253,4 +253,7 @@
     <string name="txt_to_set">В настройки</string>
     <string name="hmod_slogan_title">Умные поездки в одно касание</string>
     <string name="hmod_slogan_sub">Экран телефона — на дисплее машины</string>
+    <string name="hmod_debug_title">Отладка подключения</string>
+    <string name="hmod_debug_hint">Записывает подробный журнал подключения к машине. Включайте только для диагностики: журнал занимает место</string>
+    <string name="hmod_debug_on">Журнал отладки: %s</string>
 </resources>

@@ -576,6 +576,9 @@
     .line 193
     invoke-static {p0, v2, v3, v3}, Lcom/igrs/common/L;->init(Landroid/content/Context;ZZZ)V
 
+    # hmod: режим «Отладка подключения»
+    invoke-static {p0}, Lcom/igrs/fix/DebugLog;->init(Landroid/content/Context;)V
+
     .line 194
     invoke-static {}, Lcom/igrs/p2p/P2pServiceManager;->getInstance()Lcom/igrs/p2p/P2pServiceManager;
 
