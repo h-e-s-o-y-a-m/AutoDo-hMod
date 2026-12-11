@@ -2055,6 +2055,9 @@
     .line 190
     iget-object v4, p0, Lcom/igrs/medialib/EncodeThread;->encoderCallback:Lcom/igrs/medialib/EncodeThread$EncoderCallback;
 
+    # AutoDoFix: следующий sendVideoMessage несёт ключевой кадр
+    invoke-static {}, Lcom/igrs/fix/VideoGate;->markKeyFrame()V
+
     invoke-interface {v4, v7}, Lcom/igrs/medialib/EncodeThread$EncoderCallback;->sendVideoMessage([B)V
 
     goto :goto_2

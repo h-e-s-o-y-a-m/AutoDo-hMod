@@ -132,6 +132,11 @@
 .method public static d(Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
 
+    # AutoDoFix: маскируем пароли до logcat и файлов логов
+    invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
     .line 217
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
 
@@ -371,6 +376,11 @@
 .method public static e(Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
 
+    # AutoDoFix: маскируем пароли до logcat и файлов логов
+    invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
     .line 223
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
 
@@ -608,6 +618,11 @@
 
 .method public static i(Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
+
+    # AutoDoFix: маскируем пароли до logcat и файлов логов
+    invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     .line 211
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
@@ -1094,6 +1109,11 @@
 .method public static v(Ljava/lang/String;Ljava/lang/String;)V
     .locals 1
 
+    # AutoDoFix: маскируем пароли до logcat и файлов логов
+    invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
     .line 229
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
 
@@ -1119,6 +1139,11 @@
 
 .method public static w(Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
+
+    # AutoDoFix: маскируем пароли до logcat и файлов логов
+    invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     .line 235
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
@@ -1151,6 +1176,11 @@
 
 .method public static writeFile(Ljava/lang/String;Ljava/lang/String;)V
     .locals 3
+
+    # AutoDoFix: маскируем пароли до logcat и файлов логов
+    invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     .line 242
     sget-boolean v0, Lcom/igrs/common/L;->isSave:Z

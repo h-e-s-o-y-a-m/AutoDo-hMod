@@ -2319,6 +2319,18 @@
 .method public sendVideoMessage([B)V
     .locals 1
 
+    # AutoDoFix: не забиваем буфер Netty, пока канал не готов к записи
+    iget-object v0, p0, Lcom/igrs/NettyClient;->clientChannel:Lio/netty/channel/Channel;
+
+    invoke-static {v0}, Lcom/igrs/fix/VideoGate;->allow(Lio/netty/channel/Channel;)Z
+
+    move-result v0
+
+    if-nez v0, :autodofix_send
+
+    return-void
+
+    :autodofix_send
     const/16 v0, 0x33
 
     .line 315

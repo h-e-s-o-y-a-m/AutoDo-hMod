@@ -1087,7 +1087,7 @@
 
     .line 81
     :cond_2
-    invoke-direct {p0}, Lcom/igrs/freelink/LauncherActivity;->update()V
+    # AutoDoFix: проверка обновлений отключена, официальный APK не встанет поверх (другая подпись)
 
     return-void
 .end method

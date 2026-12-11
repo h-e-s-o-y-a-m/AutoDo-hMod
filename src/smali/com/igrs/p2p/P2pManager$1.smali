@@ -163,7 +163,8 @@
     .line 99
     iget-object p1, p0, Lcom/igrs/p2p/P2pManager$1;->this$0:Lcom/igrs/p2p/P2pManager;
 
-    invoke-virtual {p1}, Lcom/igrs/p2p/P2pManager;->discover()V
+    # AutoDoFix: перезапуск поиска с нарастающей паузой и пределом
+    invoke-static {p1}, Lcom/igrs/fix/P2pFix;->rediscover(Lcom/igrs/p2p/P2pManager;)V
 
     :cond_2
     const-string p1, "P2pManager->WIFI_P2P_DISCOVERY_CHANGED_ACTION->state:"

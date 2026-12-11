@@ -15,7 +15,10 @@ OUT="build/AutoDo-$VERSION.apk"
 
 # 1. Helper-классы: Java -> class -> dex -> smali в src/smali_classes2
 rm -rf build/helper && mkdir -p build/helper/classes
-javac -source 8 -target 8 -nowarn -cp "$ANDROID_JAR" -d build/helper/classes $(find patches/java -name '*.java') 2>&1 | grep -v -E '^(warning|Note):' || true
+# patches/stubs — заглушки классов приложения, только для компиляции; в dex не попадают
+mkdir -p build/helper/stubs
+javac -source 8 -target 8 -nowarn -cp "$ANDROID_JAR" -d build/helper/stubs $(find patches/stubs -name '*.java')
+javac -source 8 -target 8 -nowarn -cp "$ANDROID_JAR:build/helper/stubs" -d build/helper/classes $(find patches/java -name '*.java') 2>&1 | grep -v -E '^(warning|Note):' || true
 "$BT/d8" --min-api 26 --lib "$ANDROID_JAR" --output build/helper $(find build/helper/classes -name '*.class')
 (cd build/helper && zip -q h.zip classes.dex && apktool d -f -r -o dec h.zip >/dev/null)
 rm -rf src/smali_classes2/com/igrs/fix

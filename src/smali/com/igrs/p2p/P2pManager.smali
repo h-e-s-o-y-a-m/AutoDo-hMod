@@ -576,6 +576,9 @@
 .method public declared-synchronized connect()V
     .locals 5
 
+    # AutoDoFix: новая сессия, счётчики повторов и поиска с нуля
+    invoke-static {}, Lcom/igrs/fix/P2pFix;->onNewSession()V
+
     const-string v0, "P2pManager connect>----------ser_p2p_mac:"
 
     const-string v1, "P2pManager connect>----------ser_p2p_mac:"

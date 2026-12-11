@@ -28,6 +28,23 @@ public final class CaptureLauncher {
     private CaptureLauncher() {
     }
 
+    /**
+     * Заменяет MediaProjectionManager.createScreenCaptureIntent() в ScreenCaptureActivity.
+     * На Android 14+ системный диалог может предложить «одно приложение»; тогда машина
+     * получает чёрный экран, как только пользователь из него выходит. Просим весь экран.
+     */
+    public static Intent createCaptureIntent(android.media.projection.MediaProjectionManager mpm) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            try {
+                return mpm.createScreenCaptureIntent(
+                        android.media.projection.MediaProjectionConfig.createConfigForDefaultDisplay());
+            } catch (Throwable t) {
+                Log.e(TAG, "createScreenCaptureIntent(config) failed, fallback", t);
+            }
+        }
+        return mpm.createScreenCaptureIntent();
+    }
+
     /** Заменяет context.startActivity(intent) в ScreenRecordManager.start(...). */
     public static void start(Context context, Intent intent) {
         if (isForeground()) {

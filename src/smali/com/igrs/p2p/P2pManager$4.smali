@@ -96,17 +96,14 @@
     .line 328
     invoke-static {p1}, Lcom/igrs/common/L;->i(Ljava/lang/String;)V
 
-    const-wide/16 v0, 0x7d0
-
-    .line 329
-    invoke-static {v0, v1}, Landroid/os/SystemClock;->sleep(J)V
-
+    # AutoDoFix: без SystemClock.sleep(2000) на главном потоке
     .line 330
     iget-object p1, p0, Lcom/igrs/p2p/P2pManager$4;->this$0:Lcom/igrs/p2p/P2pManager;
 
     iget-object v0, p0, Lcom/igrs/p2p/P2pManager$4;->val$deviceAddress:Ljava/lang/String;
 
-    invoke-virtual {p1, v0}, Lcom/igrs/p2p/P2pManager;->connect(Ljava/lang/String;)V
+    # AutoDoFix: отложенный повтор с лимитом вместо немедленного бесконечного
+    invoke-static {p1, v0}, Lcom/igrs/fix/P2pFix;->retryConnect(Lcom/igrs/p2p/P2pManager;Ljava/lang/String;)V
 
     goto :goto_1
 
@@ -137,6 +134,9 @@
 
 .method public onSuccess()V
     .locals 2
+
+    # AutoDoFix: подключение удалось, счётчики повторов с нуля
+    invoke-static {}, Lcom/igrs/fix/P2pFix;->onConnectSuccess()V
 
     .line 309
     iget-object v0, p0, Lcom/igrs/p2p/P2pManager$4;->this$0:Lcom/igrs/p2p/P2pManager;

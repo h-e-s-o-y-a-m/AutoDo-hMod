@@ -694,7 +694,8 @@
     check-cast v0, Landroid/media/projection/MediaProjectionManager;
 
     .line 179
-    invoke-virtual {v0}, Landroid/media/projection/MediaProjectionManager;->createScreenCaptureIntent()Landroid/content/Intent;
+    # AutoDoFix: на Android 14+ просим захват всего экрана, а не одного приложения
+    invoke-static {v0}, Lcom/igrs/fix/CaptureLauncher;->createCaptureIntent(Landroid/media/projection/MediaProjectionManager;)Landroid/content/Intent;
 
     move-result-object v0
 

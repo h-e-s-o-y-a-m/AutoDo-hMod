@@ -1169,6 +1169,9 @@
 
     move-result-object v0
 
+    # AutoDoFix: следующий sendVideoMessage несёт ключевой кадр
+    invoke-static {}, Lcom/igrs/fix/VideoGate;->markKeyFrame()V
+
     invoke-virtual {v0, v14}, Lcom/igrs/NettyClient;->sendVideoMessage([B)V
 
     goto :goto_3

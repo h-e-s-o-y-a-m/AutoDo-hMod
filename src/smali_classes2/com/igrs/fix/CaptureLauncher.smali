@@ -25,7 +25,7 @@
 .method public static cancel(Landroid/content/Context;)V
     .locals 2
 
-    .line 49
+    .line 66
     :try_start_0
     const-string v0, "notification"
 
@@ -35,40 +35,88 @@
 
     check-cast p0, Landroid/app/NotificationManager;
 
-    .line 50
+    .line 67
     if-eqz p0, :cond_0
 
-    .line 51
+    .line 68
     const/16 v0, 0x1c85
 
     invoke-virtual {p0, v0}, Landroid/app/NotificationManager;->cancel(I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 55
+    .line 72
     :cond_0
     goto :goto_0
 
-    .line 53
+    .line 70
     :catchall_0
     move-exception p0
 
-    .line 54
+    .line 71
     const-string v0, "AutoDoFix"
 
     const-string v1, "cancel failed"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 56
+    .line 73
     :goto_0
     return-void
+.end method
+
+.method public static createCaptureIntent(Landroid/media/projection/MediaProjectionManager;)Landroid/content/Intent;
+    .locals 3
+
+    .line 37
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x22
+
+    if-lt v0, v1, :cond_0
+
+    .line 39
+    nop
+
+    .line 40
+    :try_start_0
+    invoke-static {}, Landroid/media/projection/MediaProjectionConfig;->createConfigForDefaultDisplay()Landroid/media/projection/MediaProjectionConfig;
+
+    move-result-object v0
+
+    .line 39
+    invoke-virtual {p0, v0}, Landroid/media/projection/MediaProjectionManager;->createScreenCaptureIntent(Landroid/media/projection/MediaProjectionConfig;)Landroid/content/Intent;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object p0
+
+    .line 41
+    :catchall_0
+    move-exception v0
+
+    .line 42
+    const-string v1, "AutoDoFix"
+
+    const-string v2, "createScreenCaptureIntent(config) failed, fallback"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 45
+    :cond_0
+    invoke-virtual {p0}, Landroid/media/projection/MediaProjectionManager;->createScreenCaptureIntent()Landroid/content/Intent;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method static isForeground()Z
     .locals 3
 
-    .line 61
+    .line 78
     const/4 v0, 0x1
 
     :try_start_0
@@ -76,10 +124,10 @@
 
     invoke-direct {v1}, Landroid/app/ActivityManager$RunningAppProcessInfo;-><init>()V
 
-    .line 62
+    .line 79
     invoke-static {v1}, Landroid/app/ActivityManager;->getMyMemoryState(Landroid/app/ActivityManager$RunningAppProcessInfo;)V
 
-    .line 63
+    .line 80
     iget v1, v1, Landroid/app/ActivityManager$RunningAppProcessInfo;->importance:I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -96,18 +144,18 @@
     :goto_0
     return v0
 
-    .line 64
+    .line 81
     :catchall_0
     move-exception v1
 
-    .line 66
+    .line 83
     return v0
 .end method
 
 .method private static postNotification(Landroid/content/Context;Landroid/content/Intent;)V
     .locals 7
 
-    .line 71
+    .line 88
     const-string v0, "notification"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -116,13 +164,13 @@
 
     check-cast v0, Landroid/app/NotificationManager;
 
-    .line 72
+    .line 89
     if-nez v0, :cond_0
 
-    .line 73
+    .line 90
     return-void
 
-    .line 75
+    .line 92
     :cond_0
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
@@ -138,7 +186,7 @@
 
     move-result v1
 
-    .line 76
+    .line 93
     if-eqz v1, :cond_1
 
     const-string v2, "\u0417\u0430\u043f\u0443\u0441\u043a \u0442\u0440\u0430\u043d\u0441\u043b\u044f\u0446\u0438\u0438 \u043d\u0430 \u043c\u0430\u0448\u0438\u043d\u0443"
@@ -148,7 +196,7 @@
     :cond_1
     const-string v2, "Start casting to car"
 
-    .line 77
+    .line 94
     :goto_0
     if-eqz v1, :cond_2
 
@@ -159,7 +207,7 @@
     :cond_2
     const-string v3, "AutoDo hMod: car is waiting for casting"
 
-    .line 78
+    .line 95
     :goto_1
     if-eqz v1, :cond_3
 
@@ -170,11 +218,11 @@
     :cond_3
     const-string v1, "Tap to allow screen casting"
 
-    .line 80
+    .line 97
     :goto_2
     nop
 
-    .line 81
+    .line 98
     new-instance v4, Landroid/app/NotificationChannel;
 
     const/4 v5, 0x4
@@ -183,19 +231,19 @@
 
     invoke-direct {v4, v6, v2, v5}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
 
-    .line 82
+    .line 99
     invoke-virtual {v0, v4}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
 
-    .line 85
+    .line 102
     nop
 
-    .line 86
+    .line 103
     nop
 
-    .line 87
+    .line 104
     nop
 
-    .line 89
+    .line 106
     const/16 v2, 0x1c85
 
     const/high16 v4, 0xc000000
@@ -204,15 +252,15 @@
 
     move-result-object p1
 
-    .line 91
+    .line 108
     nop
 
-    .line 92
+    .line 109
     new-instance v4, Landroid/app/Notification$Builder;
 
     invoke-direct {v4, p0, v6}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 94
+    .line 111
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
 
     move-result-object p0
@@ -223,46 +271,46 @@
 
     move-result-object p0
 
-    .line 95
+    .line 112
     invoke-virtual {p0, v3}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 96
+    .line 113
     invoke-virtual {p0, v1}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 97
+    .line 114
     invoke-virtual {p0, p1}, Landroid/app/Notification$Builder;->setContentIntent(Landroid/app/PendingIntent;)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 98
+    .line 115
     const/4 p1, 0x1
 
     invoke-virtual {p0, p1}, Landroid/app/Notification$Builder;->setAutoCancel(Z)Landroid/app/Notification$Builder;
 
     move-result-object p0
 
-    .line 99
+    .line 116
     invoke-virtual {p0, p1}, Landroid/app/Notification$Builder;->setOnlyAlertOnce(Z)Landroid/app/Notification$Builder;
 
-    .line 100
+    .line 117
     invoke-virtual {v4}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
 
     move-result-object p0
 
     invoke-virtual {v0, v2, p0}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
 
-    .line 101
+    .line 118
     return-void
 .end method
 
 .method public static start(Landroid/content/Context;Landroid/content/Intent;)V
     .locals 2
 
-    .line 33
+    .line 50
     invoke-static {}, Lcom/igrs/fix/CaptureLauncher;->isForeground()Z
 
     move-result v0
@@ -271,42 +319,42 @@
 
     if-eqz v0, :cond_0
 
-    .line 34
+    .line 51
     const-string v0, "app in foreground, starting capture activity"
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 35
+    .line 52
     invoke-virtual {p0, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
-    .line 36
+    .line 53
     return-void
 
-    .line 38
+    .line 55
     :cond_0
     const-string v0, "app in background, posting notification instead of starting activity"
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 40
+    .line 57
     :try_start_0
     invoke-static {p0, p1}, Lcom/igrs/fix/CaptureLauncher;->postNotification(Landroid/content/Context;Landroid/content/Intent;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 43
+    .line 60
     goto :goto_0
 
-    .line 41
+    .line 58
     :catchall_0
     move-exception p0
 
-    .line 42
+    .line 59
     const-string p1, "postNotification failed"
 
     invoke-static {v1, p1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 44
+    .line 61
     :goto_0
     return-void
 .end method
