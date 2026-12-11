@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:background="@color/color_transparent60" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_fff_12" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_100dp" android:layout_marginBottom="@dimen/al_wdh_size_100dp" android:layout_marginStart="@dimen/al_wdh_size_20dp" android:layout_marginEnd="@dimen/al_wdh_size_20dp">
+        <TextView android:textSize="@dimen/al_font_size_18sp" android:textStyle="bold" android:textColor="@color/color_191919" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_34dp" android:layout_marginBottom="@dimen/al_wdh_size_32dp" android:text="@string/txt_security_privacy_title" />
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_196dp">
+            <TextView android:textSize="@dimen/al_font_size_15sp" android:textColor="@color/color_666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_security_privacy_hint" android:layout_marginStart="@dimen/al_wdh_size_30dp" android:layout_marginEnd="@dimen/al_wdh_size_30dp" />
+        </androidx.core.widget.NestedScrollView>
+        <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_16dp" android:layout_marginBottom="@dimen/al_wdh_size_16dp" android:onClick="onAbsentReminder" android:layout_marginStart="@dimen/al_wdh_size_30dp" android:layout_marginEnd="@dimen/al_wdh_size_30dp">
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/ivCheck" android:layout_width="@dimen/al_wdh_size_16dp" android:layout_height="@dimen/al_wdh_size_16dp" android:layout_marginTop="@dimen/al_wdh_size_2dp" android:src="@drawable/ic_check_null" android:layout_marginEnd="@dimen/al_wdh_size_12dp" />
+            <TextView android:textSize="@dimen/al_font_size_15sp" android:textColor="@color/color_191919" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_absent_reminder" />
+        </LinearLayout>
+        <View android:background="@color/color_EDEDED" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_1dp" />
+        <TextView android:textSize="@dimen/al_font_size_17sp" android:textColor="@color/color_0054A6" android:gravity="center" android:background="@drawable/shape_fff_12_bottom" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_62dp" android:text="@string/txt_i_see" android:onClick="onISee" />
+    </LinearLayout>
+</LinearLayout>

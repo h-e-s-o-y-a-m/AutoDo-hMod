@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/shape_fff_12" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="18.0sp" android:textColor="#ff191919" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="32.0dp" android:text="@string/update_apk" />
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="20.0dp" android:layout_marginEnd="20.0dp">
+            <TextView android:textSize="15.0sp" android:textColor="#ff191919" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/downloading" android:layout_alignParentStart="true" />
+            <TextView android:textSize="15.0sp" android:textColor="#ff191919" android:id="@id/txt_down_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <ProgressBar android:id="@id/progressBar" android:layout_width="match_parent" android:layout_height="6.0dp" android:layout_margin="20.0dp" android:progressDrawable="@drawable/progress_horizontal" style="?android:progressBarStyleHorizontal" />
+        <TextView android:textSize="15.0sp" android:textColor="#191919" android:layout_gravity="center_horizontal" android:id="@id/txt_show" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0MB / 0MB" />
+        <View android:background="#ededed" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="32.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="17.0sp" android:textColor="#0054a6" android:gravity="center" android:id="@id/cancelButton" android:background="@drawable/shape_fff_bottom_12" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="64.0dp" android:text="@string/cancel" android:layout_weight="1.0" />
+            <View android:id="@id/fg_version" android:background="#ededed" android:layout_width="1.0dp" android:layout_height="64.0dp" />
+            <TextView android:textSize="17.0sp" android:textColor="#0054a6" android:gravity="center" android:id="@id/confirmButton" android:background="@drawable/selector_fff_12_right" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="64.0dp" android:text="@string/retry" android:layout_weight="1.0" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

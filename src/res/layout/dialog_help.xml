@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/shape_fff_12_b1" android:padding="@dimen/al_wdh_size_32dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/al_font_size_18sp" android:textColor="@color/color_191919" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/al_wdh_size_32dp" android:text="@string/txt_connection_help" />
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.igrs.freelink.view.CustomViewPager android:id="@id/vpHelp" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_330dp" />
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_18dp">
+                    <LinearLayout android:gravity="center" android:id="@id/llLastStep" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginEnd="@dimen/al_wdh_size_8dp">
+                        <TextView android:textSize="@dimen/al_wdh_size_14dp" android:textColor="@color/color_333333" android:gravity="center" android:background="@drawable/btn_bg_round_24dp" android:paddingTop="@dimen/al_wdh_size_8dp" android:paddingBottom="@dimen/al_wdh_size_8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/al_wdh_size_160dp" android:minWidth="@dimen/al_wdh_size_120dp" android:text="@string/txt_last_step_hint" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="@dimen/al_wdh_size_8dp">
+                        <TextView android:textSize="@dimen/al_wdh_size_14dp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvNext" android:background="@drawable/selector_button_round_24dp" android:paddingTop="@dimen/al_wdh_size_8dp" android:paddingBottom="@dimen/al_wdh_size_8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/al_wdh_size_160dp" android:minWidth="@dimen/al_wdh_size_120dp" android:text="@string/txt_next_hint" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</RelativeLayout>

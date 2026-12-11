@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/fg" android:layout_width="wrap_content" android:layout_height="@dimen/al_wdh_size_10dp" />
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_45dp" android:translationZ="@dimen/al_wdh_size_1dp" android:elevation="@dimen/al_wdh_size_1dp">
+        <RelativeLayout android:id="@id/title_laytou_left" android:paddingTop="@dimen/al_wdh_size_9dp" android:paddingBottom="@dimen/al_wdh_size_9dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentLeft="true" android:layout_centerVertical="true" android:paddingStart="@dimen/al_wdh_size_18dp" android:paddingEnd="@dimen/al_wdh_size_20dp" />
+        <RelativeLayout android:id="@id/title_laytou_right" android:padding="@dimen/al_wdh_size_8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/al_wdh_size_10dp" android:layout_alignParentEnd="true" />
+        <TextView android:textSize="@dimen/al_font_size_17sp" android:textColor="@color/title_font" android:id="@id/title_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:layout_centerHorizontal="true" android:layout_centerVertical="true" />
+    </RelativeLayout>
+</LinearLayout>

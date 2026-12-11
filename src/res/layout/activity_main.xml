@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:tag="layout/activity_main_0" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/viewPage" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_0dp" android:layout_weight="1.0" />
+    <View android:background="@color/color_transparent10" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_1dp" />
+    <androidx.appcompat.widget.LinearLayoutCompat android:orientation="horizontal" android:id="@id/layoutBottom" android:background="@color/system_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/al_wdh_size_20dp" android:paddingEnd="@dimen/al_wdh_size_20dp">
+        <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center" android:orientation="vertical" android:paddingTop="@dimen/al_wdh_size_5dp" android:paddingBottom="@dimen/al_wdh_size_5dp" android:layout_width="@dimen/al_wdh_size_0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:onClick="onHomeClick">
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivHome" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/btn_main_home" />
+            <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/al_font_size_10sp" android:textColor="@color/color_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/connect" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center" android:orientation="vertical" android:paddingTop="@dimen/al_wdh_size_5dp" android:paddingBottom="@dimen/al_wdh_size_5dp" android:layout_width="@dimen/al_wdh_size_0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:onClick="onCarClick">
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivCar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/btn_main_car" />
+            <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/al_font_size_10sp" android:textColor="@color/color_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_car" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center" android:orientation="vertical" android:paddingTop="@dimen/al_wdh_size_5dp" android:paddingBottom="@dimen/al_wdh_size_5dp" android:layout_width="@dimen/al_wdh_size_0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:onClick="onSettingClick">
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivSetting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/btn_main_setting" />
+            <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/al_font_size_10sp" android:textColor="@color/color_333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setting" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</androidx.appcompat.widget.LinearLayoutCompat>

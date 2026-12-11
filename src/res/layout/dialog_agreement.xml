@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/shape_fff_12_b1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <TextView android:textSize="@dimen/al_font_size_20sp" android:textColor="@color/color_191919" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_32dp" android:layout_marginBottom="@dimen/al_wdh_size_20dp" android:text="@string/launcher_agreement_title" />
+        <TextView android:textSize="@dimen/al_font_size_17sp" android:textColor="@color/color_666666" android:id="@id/txt_agreement" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/welcome" android:layout_marginStart="@dimen/al_wdh_size_20dp" android:layout_marginEnd="@dimen/al_wdh_size_20dp" />
+        <View android:layout_marginTop="@dimen/al_wdh_size_33dp" style="@style/fg" />
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_60dp">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/cancelButton" android:background="@drawable/selector_fff_12_left" android:layout_width="@dimen/al_wdh_size_0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+                <TextView android:textSize="@dimen/al_font_size_17sp" android:textColor="@color/color_0054A6" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/launcher_agreement_disagree" />
+            </LinearLayout>
+            <View android:background="@color/color_EDEDED" android:layout_width="@dimen/al_wdh_size_1dp" android:layout_height="match_parent" />
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/confirmButton" android:background="@drawable/selector_fff_12_right" android:layout_width="@dimen/al_wdh_size_0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+                <TextView android:textSize="@dimen/al_font_size_17sp" android:textColor="@color/color_0054A6" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/launcher_agreement_agree" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

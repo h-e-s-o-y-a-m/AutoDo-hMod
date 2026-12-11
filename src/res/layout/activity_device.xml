@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/system_bg" android:paddingLeft="12.0dp" android:paddingTop="30.0dp" android:paddingRight="12.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="60.0dp">
+        <ImageView android:id="@id/img_left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_left" android:paddingStart="@dimen/al_wdh_size_12dp" />
+        <TextView android:textSize="20.0sp" android:textColor="#ff191919" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_paired_device_management" />
+    </LinearLayout>
+    <ListView android:id="@id/listView" android:visibility="gone" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="6.0dp" android:cacheColorHint="#00000000" android:divider="@null" android:dividerHeight="1.0dp" />
+    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/layout_state" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@id/img_state" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:textSize="14.0sp" android:textColor="#ff666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_no_pairing_device" />
+    </LinearLayout>
+</LinearLayout>

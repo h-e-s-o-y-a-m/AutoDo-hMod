@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@id/ivHelpNo" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_200dp" android:src="@drawable/ic_connect_help1" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_20dp" android:layout_marginBottom="@dimen/al_wdh_size_8dp">
+                <TextView android:textSize="@dimen/al_font_size_24sp" android:textStyle="bold|italic" android:textColor="@color/color_transparent20" android:id="@id/tvHelpNo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_connect_help1No" android:paddingStart="@dimen/al_wdh_size_4dp" android:paddingEnd="@dimen/al_wdh_size_4dp" />
+                <TextView android:textSize="@dimen/al_font_size_16sp" android:textColor="@color/color_0054A6" android:id="@id/tvHelpNoHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/txt_connect_help1" />
+            </LinearLayout>
+            <TextView android:textSize="@dimen/al_font_size_13sp" android:textColor="@color/color_666666" android:gravity="center" android:id="@id/tvConnectHelpHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/al_wdh_size_8dp" android:text="@string/txt_connect_help1_hint1" />
+            <TextView android:textSize="@dimen/al_font_size_11sp" android:textColor="@color/color_666666" android:gravity="center" android:id="@id/tvConnectHelpHint2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/al_wdh_size_6dp" android:text="@string/txt_connect_help1_hint2" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

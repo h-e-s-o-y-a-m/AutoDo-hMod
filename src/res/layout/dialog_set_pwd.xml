@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/shape_fff_12_b1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <TextView android:textSize="@dimen/al_font_size_18sp" android:textColor="@color/color_191919" android:gravity="center" android:paddingLeft="@dimen/al_wdh_size_32dp" android:paddingRight="@dimen/al_wdh_size_32dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_34dp" android:layout_marginBottom="@dimen/al_wdh_size_7dp" android:text="@string/txt_set_pwd_dialog_title" />
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/bg_33373d_tran6_c8dp" android:paddingLeft="@dimen/al_wdh_size_12dp" android:paddingRight="@dimen/al_wdh_size_12dp" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_44dp" android:layout_marginStart="@dimen/al_wdh_size_32dp" android:layout_marginEnd="@dimen/al_wdh_size_32dp">
+            <EditText android:textSize="@dimen/al_font_size_16sp" android:textColor="@color/color_191919" android:textColorHint="@color/color_666666" android:gravity="center_vertical" android:id="@id/edt_pwd" android:background="@null" android:layout_width="@dimen/al_wdh_size_0dp" android:layout_height="match_parent" android:hint="@string/edt_input_pwd_hint" android:maxLength="10" android:layout_weight="1.0" android:inputType="numberPassword" android:textCursorDrawable="@drawable/edt_cursor" />
+            <ImageView android:id="@id/ivLOrP" android:layout_width="@dimen/al_wdh_size_24dp" android:layout_height="@dimen/al_wdh_size_24dp" android:src="@drawable/set_pwd_lp" android:layout_marginStart="@dimen/al_wdh_size_12dp" />
+        </LinearLayout>
+        <View android:layout_marginTop="@dimen/al_wdh_size_32dp" style="@style/fg" />
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_60dp">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/cancelButton" android:background="@drawable/selector_fff_12_left" android:layout_width="@dimen/al_wdh_size_0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+                <TextView android:textSize="@dimen/al_font_size_17sp" android:textColor="@color/color_0054A6" android:gravity="center" android:id="@id/txt_cancel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/break_" />
+            </LinearLayout>
+            <View android:background="@color/color_EDEDED" android:layout_width="@dimen/al_wdh_size_1dp" android:layout_height="match_parent" />
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/confirmButton" android:background="@drawable/selector_fff_12_right" android:layout_width="@dimen/al_wdh_size_0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+                <TextView android:textSize="@dimen/al_font_size_17sp" android:textColor="@color/color_0054A6" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/confirm" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

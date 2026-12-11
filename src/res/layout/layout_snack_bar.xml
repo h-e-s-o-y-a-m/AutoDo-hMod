@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat android:id="@id/layout_anchor" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:background="@drawable/bg_fff_round_8dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_10dp" android:layout_marginBottom="@dimen/al_wdh_size_10dp">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivType" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_5dp" android:layout_marginBottom="@dimen/al_wdh_size_12dp" />
+                <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/al_wdh_size_10dp" android:layout_marginEnd="@dimen/al_wdh_size_10dp">
+                    <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivAppIcon" android:layout_width="@dimen/al_wdh_size_18dp" android:layout_height="@dimen/al_wdh_size_18dp" android:layout_marginEnd="@dimen/al_wdh_size_4dp" />
+                    <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/al_font_size_15sp" android:textStyle="bold" android:textColor="#191919" android:id="@id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="本应用需申请相机权限" android:lineSpacingExtra="@dimen/al_wdh_size_2dp" />
+                </androidx.appcompat.widget.LinearLayoutCompat>
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/al_font_size_12sp" android:textColor="#191919" android:ellipsize="end" android:id="@id/tvMsg" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/al_wdh_size_12dp" android:text="用于二维码扫码连接，如果拒绝，将无法扫码" android:maxLines="3" android:lineSpacingExtra="@dimen/al_wdh_size_2dp" android:layout_marginStart="@dimen/al_wdh_size_10dp" android:layout_marginEnd="@dimen/al_wdh_size_10dp" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+            <androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:id="@id/llBottomBar" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <View android:background="#e5e5e5" android:layout_width="match_parent" android:layout_height="@dimen/al_wdh_size_0.5dp" />
+                <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center" android:orientation="horizontal" android:id="@id/ll_cancel_and_confirming" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/al_font_size_12sp" android:textColor="#335eff" android:gravity="center" android:id="@id/btnCancel" android:background="@drawable/btn_round_bottom_left" android:padding="@dimen/al_wdh_size_10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                    <View android:background="#e5e5e5" android:layout_width="@dimen/al_wdh_size_0.5dp" android:layout_height="match_parent" />
+                    <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/al_font_size_12sp" android:textColor="#335eff" android:gravity="center" android:id="@id/btnConfirming" android:background="@drawable/btn_round_bottom_right" android:padding="@dimen/al_wdh_size_10dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                </androidx.appcompat.widget.LinearLayoutCompat>
+            </androidx.appcompat.widget.LinearLayoutCompat>
+            <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/al_font_size_15sp" android:textColor="#335eff" android:gravity="center" android:id="@id/tvSure" android:background="@drawable/btn_bottom_round_16dp" android:padding="@dimen/al_wdh_size_16dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/btnClose" android:visibility="gone" android:layout_width="@dimen/al_wdh_size_20dp" android:layout_height="@dimen/al_wdh_size_20dp" android:layout_margin="@dimen/al_wdh_size_20dp" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</androidx.appcompat.widget.LinearLayoutCompat>

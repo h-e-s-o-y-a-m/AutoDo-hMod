@@ -1,0 +1,13 @@
+# Бинарники и производные
+apk/
+out/
+build/
+*.apk
+*.idsig
+# Ключи подписи
+*.jks
+*.keystore
+keystore/
+# Логи с девайса (содержат данные устройства)
+devlogs/
+.DS_Store
