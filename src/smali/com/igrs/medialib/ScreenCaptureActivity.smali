@@ -1196,6 +1196,9 @@
     .line 51
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    # AutoDoFix: окно захвата открылось, уведомление больше не нужно
+    invoke-static {p0}, Lcom/igrs/fix/CaptureLauncher;->cancel(Landroid/content/Context;)V
+
     .line 52
     new-instance p1, Ljava/lang/StringBuilder;
 

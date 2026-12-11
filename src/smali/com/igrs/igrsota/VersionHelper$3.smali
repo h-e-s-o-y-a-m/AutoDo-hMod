@@ -134,7 +134,7 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    const-string v1, "com.igrs.igrsota.fileProvider"
+    const-string v1, "com.igrs.auto.fix.igrsota.fileProvider"
 
     .line 362
     invoke-static {p1, v1, v0}, Landroidx/core/content/FileProvider;->getUriForFile(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)Landroid/net/Uri;

@@ -1267,6 +1267,9 @@
 
     invoke-virtual {p1, v0}, Lorg/greenrobot/eventbus/EventBus;->postSticky(Ljava/lang/Object;)V
 
+    # AutoDoFix: сессия закончилась, убираем уведомление о запросе трансляции
+    invoke-static {p0}, Lcom/igrs/fix/CaptureLauncher;->cancel(Landroid/content/Context;)V
+
     goto :goto_0
 
     .line 134

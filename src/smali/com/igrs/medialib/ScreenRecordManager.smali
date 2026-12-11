@@ -1600,7 +1600,7 @@
 
     move-result-object p2
 
-    invoke-virtual {p1, p2}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    invoke-static {p1, p2}, Lcom/igrs/fix/CaptureLauncher;->start(Landroid/content/Context;Landroid/content/Intent;)V
 
     goto :goto_0
 
@@ -1682,7 +1682,7 @@
     move-result-object p1
 
     .line 304
-    invoke-virtual {p2, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    invoke-static {p2, p1}, Lcom/igrs/fix/CaptureLauncher;->start(Landroid/content/Context;Landroid/content/Intent;)V
 
     :cond_5
     :goto_0
@@ -1819,7 +1819,7 @@
 
     move-result-object p2
 
-    invoke-virtual {p1, p2}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    invoke-static {p1, p2}, Lcom/igrs/fix/CaptureLauncher;->start(Landroid/content/Context;Landroid/content/Intent;)V
 
     :cond_3
     :goto_0
