@@ -8,6 +8,8 @@
 
 .field private static final CONNECT_RETRY_DELAY_MS:J = 0x7d0L
 
+.field private static final DISCOVER_IDLE_DELAY_MS:J = 0xea60L
+
 .field private static final DISCOVER_MAX_DELAY_MS:J = 0x7530L
 
 .field private static final DISCOVER_MAX_RESTARTS:I = 0x14
@@ -53,10 +55,10 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 33
+    .line 34
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 34
+    .line 35
     return-void
 .end method
 
@@ -111,15 +113,15 @@
 .method public static onConnectSuccess()V
     .locals 1
 
-    .line 61
+    .line 62
     const/4 v0, 0x0
 
     sput v0, Lcom/igrs/fix/P2pFix;->connectRetries:I
 
-    .line 62
+    .line 63
     sput v0, Lcom/igrs/fix/P2pFix;->discoverRestarts:I
 
-    .line 63
+    .line 64
     return-void
 .end method
 
@@ -141,54 +143,52 @@
 .method public static rediscover(Lcom/igrs/p2p/P2pManager;)V
     .locals 7
 
-    .line 67
+    .line 70
     sget v0, Lcom/igrs/fix/P2pFix;->discoverRestarts:I
 
     const/16 v1, 0x14
 
     if-lt v0, v1, :cond_0
 
-    .line 68
-    const-string p0, "AutoDoFix"
+    const-wide/32 v2, 0xea60
 
-    const-string v0, "p2p discover: restart limit reached, stop scanning"
-
-    invoke-static {p0, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 69
-    return-void
+    goto :goto_0
 
     .line 71
     :cond_0
-    const/4 v1, 0x5
+    const/4 v2, 0x5
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
+    invoke-static {v0, v2}, Ljava/lang/Math;->min(II)I
 
     move-result v0
 
-    const-wide/16 v1, 0x3e8
+    const-wide/16 v2, 0x3e8
 
-    shl-long v0, v1, v0
+    shl-long/2addr v2, v0
 
-    const-wide/16 v2, 0x7530
+    const-wide/16 v4, 0x7530
 
-    invoke-static {v2, v3, v0, v1}, Ljava/lang/Math;->min(JJ)J
+    invoke-static {v4, v5, v2, v3}, Ljava/lang/Math;->min(JJ)J
 
-    move-result-wide v0
+    move-result-wide v2
 
     .line 72
-    sget v2, Lcom/igrs/fix/P2pFix;->discoverRestarts:I
+    :goto_0
+    sget v0, Lcom/igrs/fix/P2pFix;->discoverRestarts:I
 
-    add-int/lit8 v2, v2, 0x1
+    if-ge v0, v1, :cond_1
 
-    sput v2, Lcom/igrs/fix/P2pFix;->discoverRestarts:I
+    add-int/lit8 v0, v0, 0x1
+
+    sput v0, Lcom/igrs/fix/P2pFix;->discoverRestarts:I
 
     .line 73
-    sget-object v2, Lcom/igrs/fix/P2pFix;->MAIN:Landroid/os/Handler;
+    :cond_1
+    sget-object v0, Lcom/igrs/fix/P2pFix;->MAIN:Landroid/os/Handler;
 
-    sget-object v3, Lcom/igrs/fix/P2pFix;->DISCOVER_TOKEN:Ljava/lang/Object;
+    sget-object v1, Lcom/igrs/fix/P2pFix;->DISCOVER_TOKEN:Ljava/lang/Object;
 
-    invoke-virtual {v2, v3}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
     .line 74
     new-instance v4, Lcom/igrs/fix/P2pFix$2;
@@ -200,10 +200,10 @@
 
     move-result-wide v5
 
-    add-long/2addr v5, v0
+    add-long/2addr v5, v2
 
     .line 74
-    invoke-virtual {v2, v4, v3, v5, v6}, Landroid/os/Handler;->postAtTime(Ljava/lang/Runnable;Ljava/lang/Object;J)Z
+    invoke-virtual {v0, v4, v1, v5, v6}, Landroid/os/Handler;->postAtTime(Ljava/lang/Runnable;Ljava/lang/Object;J)Z
 
     .line 83
     return-void
@@ -212,7 +212,7 @@
 .method public static retryConnect(Lcom/igrs/p2p/P2pManager;Ljava/lang/String;)V
     .locals 4
 
-    .line 38
+    .line 39
     sget v0, Lcom/igrs/fix/P2pFix;->connectRetries:I
 
     const-string v1, "AutoDoFix"
@@ -221,22 +221,22 @@
 
     if-lt v0, v2, :cond_0
 
-    .line 39
+    .line 40
     const-string p1, "p2p connect: retries exhausted, reporting failure"
 
     invoke-static {v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 40
+    .line 41
     const/4 p1, 0x0
 
     sput p1, Lcom/igrs/fix/P2pFix;->connectRetries:I
 
-    .line 41
+    .line 42
     const-string v0, "retryConnect"
 
     invoke-static {p0, v0, p1}, Lcom/igrs/fix/P2pFix;->setBoolean(Ljava/lang/Object;Ljava/lang/String;Z)V
 
-    .line 43
+    .line 44
     :try_start_0
     invoke-static {}, Lorg/greenrobot/eventbus/EventBus;->getDefault()Lorg/greenrobot/eventbus/EventBus;
 
@@ -254,29 +254,29 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 46
+    .line 47
     goto :goto_0
 
-    .line 44
+    .line 45
     :catchall_0
     move-exception p0
 
-    .line 45
+    .line 46
     const-string p1, "post P2P_FAIL failed"
 
     invoke-static {v1, p1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 47
+    .line 48
     :goto_0
     return-void
 
-    .line 49
+    .line 50
     :cond_0
     add-int/lit8 v0, v0, 0x1
 
     sput v0, Lcom/igrs/fix/P2pFix;->connectRetries:I
 
-    .line 50
+    .line 51
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -309,7 +309,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 51
+    .line 52
     sget-object v0, Lcom/igrs/fix/P2pFix;->MAIN:Landroid/os/Handler;
 
     new-instance v1, Lcom/igrs/fix/P2pFix$1;
@@ -320,7 +320,7 @@
 
     invoke-virtual {v0, v1, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 57
+    .line 58
     return-void
 .end method
 

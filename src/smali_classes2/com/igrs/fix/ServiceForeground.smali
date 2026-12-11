@@ -527,6 +527,8 @@
 
     invoke-static {}, Lcom/igrs/fix/TouchProbe;->reset()V
 
+    invoke-static {}, Lcom/igrs/fix/VideoGate;->reset()V
+
     .line 83
     :cond_1
     if-eqz p0, :cond_2

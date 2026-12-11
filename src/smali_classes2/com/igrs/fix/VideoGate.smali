@@ -52,7 +52,7 @@
 .method public static allow(Lio/netty/channel/Channel;)Z
     .locals 8
 
-    .line 41
+    .line 48
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     sget-object v1, Lcom/igrs/fix/VideoGate;->NEXT_IS_KEY:Ljava/lang/ThreadLocal;
@@ -65,20 +65,20 @@
 
     move-result v0
 
-    .line 42
+    .line 49
     sget-object v2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
     invoke-virtual {v1, v2}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
 
-    .line 43
+    .line 50
     const/4 v1, 0x1
 
     if-nez p0, :cond_0
 
-    .line 44
+    .line 51
     return v1
 
-    .line 47
+    .line 54
     :cond_0
     :try_start_0
     invoke-interface {p0}, Lio/netty/channel/Channel;->isWritable()Z
@@ -95,41 +95,41 @@
 
     if-nez p0, :cond_2
 
-    .line 48
+    .line 55
     :try_start_1
     sget-boolean p0, Lcom/igrs/fix/VideoGate;->waitingForKey:Z
 
     if-nez p0, :cond_1
 
-    .line 49
+    .line 56
     const-string p0, "video: channel congested, dropping frames until next key frame"
 
     invoke-static {v4, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 51
+    .line 58
     :cond_1
     sput-boolean v1, Lcom/igrs/fix/VideoGate;->waitingForKey:Z
 
-    .line 52
+    .line 59
     sget-wide v6, Lcom/igrs/fix/VideoGate;->dropped:J
 
     add-long/2addr v6, v2
 
     sput-wide v6, Lcom/igrs/fix/VideoGate;->dropped:J
 
-    .line 53
+    .line 60
     return v5
 
-    .line 55
+    .line 62
     :cond_2
     sget-boolean p0, Lcom/igrs/fix/VideoGate;->waitingForKey:Z
 
     if-eqz p0, :cond_4
 
-    .line 56
+    .line 63
     if-eqz v0, :cond_3
 
-    .line 57
+    .line 64
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -152,22 +152,22 @@
 
     invoke-static {v4, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 58
+    .line 65
     sput-boolean v5, Lcom/igrs/fix/VideoGate;->waitingForKey:Z
 
-    .line 59
+    .line 66
     const-wide/16 v2, 0x0
 
     sput-wide v2, Lcom/igrs/fix/VideoGate;->dropped:J
 
-    .line 60
+    .line 67
     return v1
 
-    .line 62
+    .line 69
     :cond_3
     invoke-static {}, Lcom/igrs/fix/VideoGate;->requestKeyThrottled()V
 
-    .line 63
+    .line 70
     sget-wide v6, Lcom/igrs/fix/VideoGate;->dropped:J
 
     add-long/2addr v6, v2
@@ -176,47 +176,47 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 64
+    .line 71
     return v5
 
-    .line 68
+    .line 75
     :cond_4
     nop
 
-    .line 69
+    .line 76
     return v1
 
-    .line 66
+    .line 73
     :catchall_0
     move-exception p0
 
-    .line 67
+    .line 74
     return v1
 .end method
 
 .method public static markKeyFrame()V
     .locals 2
 
-    .line 36
+    .line 43
     sget-object v0, Lcom/igrs/fix/VideoGate;->NEXT_IS_KEY:Ljava/lang/ThreadLocal;
 
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {v0, v1}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
 
-    .line 37
+    .line 44
     return-void
 .end method
 
 .method private static requestKeyThrottled()V
     .locals 6
 
-    .line 73
+    .line 80
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 74
+    .line 81
     sget-wide v2, Lcom/igrs/fix/VideoGate;->lastKeyRequest:J
 
     sub-long v2, v0, v2
@@ -227,43 +227,63 @@
 
     if-gez v2, :cond_0
 
-    .line 75
+    .line 82
     return-void
 
-    .line 77
+    .line 84
     :cond_0
     sput-wide v0, Lcom/igrs/fix/VideoGate;->lastKeyRequest:J
 
-    .line 79
+    .line 86
     :try_start_0
     invoke-static {}, Lcom/igrs/medialib/ScreenRecordManager;->getInstance()Lcom/igrs/medialib/ScreenRecordManager;
 
     move-result-object v0
 
-    .line 80
+    .line 87
     if-eqz v0, :cond_1
 
-    .line 81
+    .line 88
     invoke-virtual {v0}, Lcom/igrs/medialib/ScreenRecordManager;->requestKey()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 85
+    .line 92
     :cond_1
     goto :goto_0
 
-    .line 83
+    .line 90
     :catchall_0
     move-exception v0
 
-    .line 84
+    .line 91
     const-string v1, "AutoDoFix"
 
     const-string v2, "requestKey failed"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 86
+    .line 93
     :goto_0
+    return-void
+.end method
+
+.method public static reset()V
+    .locals 2
+
+    .line 36
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lcom/igrs/fix/VideoGate;->waitingForKey:Z
+
+    .line 37
+    const-wide/16 v0, 0x0
+
+    sput-wide v0, Lcom/igrs/fix/VideoGate;->dropped:J
+
+    .line 38
+    sput-wide v0, Lcom/igrs/fix/VideoGate;->lastKeyRequest:J
+
+    .line 39
     return-void
 .end method

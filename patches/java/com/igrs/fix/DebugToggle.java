@@ -164,10 +164,10 @@ public final class DebugToggle {
                 File[] old = a.getExternalCacheDir().listFiles();
                 if (old != null) for (File f : old) if (f.getName().startsWith("AutoDo-hMod-log-")) f.delete();
                 int n = 0;
-                ZipOutputStream z = new ZipOutputStream(new FileOutputStream(out));
-                n += add(z, new File(ext, "hmod_debug"), "hmod_debug/");
-                n += add(z, new File(ext, "Logs"), "Logs/");
-                z.close();
+                try (ZipOutputStream z = new ZipOutputStream(new FileOutputStream(out))) {
+                    n += add(z, new File(ext, "hmod_debug"), "hmod_debug/");
+                    n += add(z, new File(ext, "Logs"), "Logs/");
+                }
                 if (n == 0) { out.delete(); error = str(a, "hmod_debug_empty"); }
                 else zip = out;
             } catch (Throwable t) {
@@ -180,14 +180,18 @@ public final class DebugToggle {
             File[] fs = dir.listFiles();
             if (fs == null) return 0;
             int n = 0;
-            byte[] buf = new byte[64 * 1024];
             for (File f : fs) {
                 if (!f.isFile() || f.length() == 0) continue;
                 z.putNextEntry(new ZipEntry(prefix + f.getName()));
-                FileInputStream in = new FileInputStream(f);
-                int r;
-                while ((r = in.read(buf)) > 0) z.write(buf, 0, r);
-                in.close();
+                // журналы текстовые: каждую строку пропускаем через маскировку паролей
+                // (в logcat-*.log попадают строки мимо L, где маскировки не было)
+                try (java.io.BufferedReader in = new java.io.BufferedReader(
+                        new java.io.InputStreamReader(new FileInputStream(f), "UTF-8"))) {
+                    String line;
+                    while ((line = in.readLine()) != null) {
+                        z.write((LogSanitizer.clean(line) + "\n").getBytes("UTF-8"));
+                    }
+                }
                 z.closeEntry();
                 n++;
             }

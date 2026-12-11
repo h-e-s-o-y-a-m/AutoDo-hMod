@@ -236,7 +236,7 @@ public final class DebugLog {
         @Override public synchronized void write(int b) throws java.io.IOException {
             orig.write(b);
             if (b == '\n') {
-                if (enabled) line(name + ": " + buf.toString("UTF-8"));
+                if (enabled) line(name + ": " + LogSanitizer.clean(buf.toString("UTF-8")));
                 buf.reset();
             } else if (buf.size() < 8192) {
                 buf.write(b);

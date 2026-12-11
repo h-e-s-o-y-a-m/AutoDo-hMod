@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 51
+    .line 52
     iput-object p1, p0, Lcom/igrs/fix/P2pFix$1;->val$manager:Lcom/igrs/p2p/P2pManager;
 
     iput-object p2, p0, Lcom/igrs/fix/P2pFix$1;->val$address:Ljava/lang/String;
@@ -47,13 +47,13 @@
 .method public run()V
     .locals 2
 
-    .line 54
+    .line 55
     iget-object v0, p0, Lcom/igrs/fix/P2pFix$1;->val$manager:Lcom/igrs/p2p/P2pManager;
 
     iget-object v1, p0, Lcom/igrs/fix/P2pFix$1;->val$address:Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Lcom/igrs/p2p/P2pManager;->connect(Ljava/lang/String;)V
 
-    .line 55
+    .line 56
     return-void
 .end method

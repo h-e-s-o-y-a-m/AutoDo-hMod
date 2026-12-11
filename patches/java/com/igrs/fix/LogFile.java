@@ -66,13 +66,14 @@ public final class LogFile {
         String name = new SimpleDateFormat("MMdd_HH", Locale.US).format(new Date()) + ".log";
         try (BufferedWriter w = new BufferedWriter(new FileWriter(new File(folder, name), true))) {
             String line;
-            while ((line = QUEUE.poll()) != null) {
-                QUEUED.decrementAndGet();
+            while ((line = QUEUE.peek()) != null) {
                 w.write(line);
                 w.newLine();
+                // из очереди убираем только записанную строку
+                if (QUEUE.poll() != null) QUEUED.decrementAndGet();
             }
         } catch (Throwable ignored) {
-            // нет доступа к хранилищу — строки остаются в очереди до следующей попытки
+            // нет доступа к хранилищу — незаписанные строки остаются в очереди до следующей записи в лог
         }
     }
 

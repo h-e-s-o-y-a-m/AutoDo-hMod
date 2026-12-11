@@ -26,6 +26,7 @@ public final class P2pFix {
 
     private static final int DISCOVER_MAX_RESTARTS = 20;
     private static final long DISCOVER_MAX_DELAY_MS = 30000;
+    private static final long DISCOVER_IDLE_DELAY_MS = 60000;
 
     private static int connectRetries;
     private static int discoverRestarts;
@@ -64,12 +65,11 @@ public final class P2pFix {
 
     /** Заменяет немедленный discover() после остановки поиска в P2pManager$1. */
     public static void rediscover(final P2pManager manager) {
-        if (discoverRestarts >= DISCOVER_MAX_RESTARTS) {
-            Log.w(TAG, "p2p discover: restart limit reached, stop scanning");
-            return;
-        }
-        long delay = Math.min(DISCOVER_MAX_DELAY_MS, 1000L << Math.min(discoverRestarts, 5));
-        discoverRestarts++;
+        // после DISCOVER_MAX_RESTARTS быстрых повторов ищем раз в минуту, а не прекращаем совсем:
+        // машину могут включить через полчаса после запуска приложения
+        long delay = discoverRestarts >= DISCOVER_MAX_RESTARTS ? DISCOVER_IDLE_DELAY_MS
+                : Math.min(DISCOVER_MAX_DELAY_MS, 1000L << Math.min(discoverRestarts, 5));
+        if (discoverRestarts < DISCOVER_MAX_RESTARTS) discoverRestarts++;
         MAIN.removeCallbacksAndMessages(DISCOVER_TOKEN);
         MAIN.postAtTime(new Runnable() {
             @Override

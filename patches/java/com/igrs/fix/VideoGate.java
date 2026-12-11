@@ -31,6 +31,13 @@ public final class VideoGate {
     private VideoGate() {
     }
 
+    /** Новая сессия с машиной: состояние прошлой сессии (ожидание ключевого кадра) не переносим. */
+    public static void reset() {
+        waitingForKey = false;
+        dropped = 0;
+        lastKeyRequest = 0;
+    }
+
     /** Вызывается в EncodeThread перед отправкой ключевого кадра. */
     public static void markKeyFrame() {
         NEXT_IS_KEY.set(Boolean.TRUE);

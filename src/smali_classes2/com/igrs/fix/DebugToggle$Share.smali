@@ -39,7 +39,7 @@
 .end method
 
 .method static add(Ljava/util/zip/ZipOutputStream;Ljava/io/File;Ljava/lang/String;)I
-    .locals 10
+    .locals 8
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -63,106 +63,160 @@
     nop
 
     .line 183
-    const/high16 v1, 0x10000
+    array-length v1, p1
 
-    new-array v1, v1, [B
-
-    .line 184
-    array-length v2, p1
-
-    move v3, v0
-
-    move v4, v3
+    move v2, v0
 
     :goto_0
-    if-ge v3, v2, :cond_4
+    if-ge v0, v1, :cond_4
 
-    aget-object v5, p1, v3
+    aget-object v3, p1, v0
+
+    .line 184
+    invoke-virtual {v3}, Ljava/io/File;->isFile()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_3
+
+    invoke-virtual {v3}, Ljava/io/File;->length()J
+
+    move-result-wide v4
+
+    const-wide/16 v6, 0x0
+
+    cmp-long v4, v4, v6
+
+    if-nez v4, :cond_1
+
+    goto :goto_3
 
     .line 185
-    invoke-virtual {v5}, Ljava/io/File;->isFile()Z
-
-    move-result v6
-
-    if-eqz v6, :cond_3
-
-    invoke-virtual {v5}, Ljava/io/File;->length()J
-
-    move-result-wide v6
-
-    const-wide/16 v8, 0x0
-
-    cmp-long v6, v6, v8
-
-    if-nez v6, :cond_1
-
-    goto :goto_2
-
-    .line 186
     :cond_1
-    new-instance v6, Ljava/util/zip/ZipEntry;
+    new-instance v4, Ljava/util/zip/ZipEntry;
 
-    new-instance v7, Ljava/lang/StringBuilder;
+    new-instance v5, Ljava/lang/StringBuilder;
 
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v7, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v7
+    move-result-object v5
 
-    invoke-virtual {v5}, Ljava/io/File;->getName()Ljava/lang/String;
+    invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
 
-    move-result-object v8
+    move-result-object v6
 
-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v7
+    move-result-object v5
 
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v5
 
-    invoke-direct {v6, v7}, Ljava/util/zip/ZipEntry;-><init>(Ljava/lang/String;)V
+    invoke-direct {v4, v5}, Ljava/util/zip/ZipEntry;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {p0, v6}, Ljava/util/zip/ZipOutputStream;->putNextEntry(Ljava/util/zip/ZipEntry;)V
+    invoke-virtual {p0, v4}, Ljava/util/zip/ZipOutputStream;->putNextEntry(Ljava/util/zip/ZipEntry;)V
 
-    .line 187
+    .line 188
+    new-instance v4, Ljava/io/BufferedReader;
+
+    new-instance v5, Ljava/io/InputStreamReader;
+
     new-instance v6, Ljava/io/FileInputStream;
 
-    invoke-direct {v6, v5}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    invoke-direct {v6, v3}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 189
+    const-string v3, "UTF-8"
+
+    invoke-direct {v5, v6, v3}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/lang/String;)V
+
+    invoke-direct {v4, v5}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+
+    .line 191
     :goto_1
-    invoke-virtual {v6, v1}, Ljava/io/FileInputStream;->read([B)I
+    :try_start_0
+    invoke-virtual {v4}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
-    move-result v5
+    move-result-object v5
 
-    if-lez v5, :cond_2
+    if-eqz v5, :cond_2
 
-    invoke-virtual {p0, v1, v0, v5}, Ljava/util/zip/ZipOutputStream;->write([BII)V
+    .line 192
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-static {v5}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v6, "\n"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v3}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+
+    move-result-object v5
+
+    invoke-virtual {p0, v5}, Ljava/util/zip/ZipOutputStream;->write([B)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_1
 
-    .line 190
+    .line 194
     :cond_2
-    invoke-virtual {v6}, Ljava/io/FileInputStream;->close()V
+    invoke-virtual {v4}, Ljava/io/BufferedReader;->close()V
 
-    .line 191
+    .line 195
     invoke-virtual {p0}, Ljava/util/zip/ZipOutputStream;->closeEntry()V
 
-    .line 192
-    add-int/lit8 v4, v4, 0x1
+    .line 196
+    add-int/lit8 v2, v2, 0x1
 
-    .line 184
-    :cond_3
+    goto :goto_3
+
+    .line 188
+    :catchall_0
+    move-exception p0
+
+    :try_start_1
+    invoke-virtual {v4}, Ljava/io/BufferedReader;->close()V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    goto :goto_2
+
+    :catchall_1
+    move-exception p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
     :goto_2
-    add-int/lit8 v3, v3, 0x1
+    throw p0
+
+    .line 183
+    :cond_3
+    :goto_3
+    add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 194
+    .line 198
     :cond_4
-    return v4
+    return v2
 .end method
 
 
@@ -325,8 +379,11 @@
     invoke-direct {v4, v3}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
     invoke-direct {v0, v4}, Ljava/util/zip/ZipOutputStream;-><init>(Ljava/io/OutputStream;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
     .line 168
+    :try_start_1
     new-instance v4, Ljava/io/File;
 
     const-string v5, "hmod_debug"
@@ -353,10 +410,13 @@
     invoke-static {v0, v5, v1}, Lcom/igrs/fix/DebugToggle$Share;->add(Ljava/util/zip/ZipOutputStream;Ljava/io/File;Ljava/lang/String;)I
 
     move-result v1
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     add-int/2addr v4, v1
 
     .line 170
+    :try_start_2
     invoke-virtual {v0}, Ljava/util/zip/ZipOutputStream;->close()V
 
     .line 171
@@ -381,15 +441,37 @@
     .line 172
     :cond_2
     iput-object v3, p0, Lcom/igrs/fix/DebugToggle$Share;->zip:Ljava/io/File;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
     .line 175
     :goto_1
+    goto :goto_3
+
+    .line 167
+    :catchall_0
+    move-exception v1
+
+    :try_start_3
+    invoke-virtual {v0}, Ljava/util/zip/ZipOutputStream;->close()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
     goto :goto_2
 
+    :catchall_1
+    move-exception v0
+
+    :try_start_4
+    invoke-virtual {v1, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_2
+    throw v1
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_2
+
     .line 173
-    :catchall_0
+    :catchall_2
     move-exception v0
 
     .line 174
@@ -432,7 +514,7 @@
     iput-object v0, p0, Lcom/igrs/fix/DebugToggle$Share;->error:Ljava/lang/String;
 
     .line 176
-    :goto_2
+    :goto_3
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;

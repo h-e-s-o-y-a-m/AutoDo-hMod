@@ -497,8 +497,8 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    # autodofix: под надписью «Текущая версия» только номер, без повтора слова «Версия»
-    invoke-static {p0}, Lcom/igrs/fix/Updater;->currentVersion(Landroid/app/Activity;)Ljava/lang/String;
+    # autodofix: под надписью «Текущая версия» номер и код версии в скобках, без повтора слова «Версия»
+    invoke-static {p0}, Lcom/igrs/fix/Updater;->aboutVersion(Landroid/app/Activity;)Ljava/lang/String;
 
     move-result-object v2
 

@@ -11,10 +11,10 @@ import java.util.regex.Pattern;
 public final class LogSanitizer {
     // "password":"1234" и "pwd":"1234" в JSON-командах машине (cmd 0, cmd 18)
     private static final Pattern JSON_SECRET =
-            Pattern.compile("(\"(?:password|pwd|passwd)\"\\s*:\\s*\")[^\"]*(\")");
+            Pattern.compile("(\"(?:password|pwd|passwd)\"\\s*:\\s*\")[^\"]*(\")", Pattern.CASE_INSENSITIVE);
     // pwdKey=ABCD и password=... в строках вида key=value (ApManager и др.)
     private static final Pattern KV_SECRET =
-            Pattern.compile("((?:pwdKey|password|pwd|passwd)\\s*[=:]\\s*)[^\\s,\"}]+");
+            Pattern.compile("((?:pwdKey|password|pwd|passwd)\\s*[=:]\\s*)[^\\s,\"}]+", Pattern.CASE_INSENSITIVE);
 
     private LogSanitizer() {
     }

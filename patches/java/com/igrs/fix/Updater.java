@@ -99,7 +99,11 @@ public final class Updater {
     }
 
     static void onResult(Activity a, String tag, String url, String notes, boolean quiet) {
-        if (a.isFinishing() || a.isDestroyed()) return;
+        if (a.isFinishing() || a.isDestroyed() || tag == null) {
+            // проверка не удалась или результат некому показать: при следующем запуске проверим снова
+            if (quiet) forgetDailyCheck(a);
+            if (a.isFinishing() || a.isDestroyed()) return;
+        }
         if (tag == null) {
             if (!quiet) open(a, RELEASES_PAGE);
             return;
@@ -120,11 +124,29 @@ public final class Updater {
                 .show();
     }
 
+    static void forgetDailyCheck(Activity a) {
+        try {
+            a.getApplicationContext().getSharedPreferences("hmod", 0).edit().remove("update_checked").apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static String currentVersion(Activity a) {
         try {
             return a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName;
         } catch (Throwable t) {
             return "0";
+        }
+    }
+
+    /** Для экрана «О приложении»: номер версии и код версии в скобках, например «1.5.0 (216)». */
+    public static String aboutVersion(Activity a) {
+        try {
+            android.content.pm.PackageInfo pi = a.getPackageManager().getPackageInfo(a.getPackageName(), 0);
+            long code = android.os.Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+            return pi.versionName + " (" + code + ")";
+        } catch (Throwable t) {
+            return currentVersion(a);
         }
     }
 

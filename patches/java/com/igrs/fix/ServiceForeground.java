@@ -79,7 +79,7 @@ public final class ServiceForeground {
     public static void setConnected(boolean c) {
         if (connected == c) return;
         connected = c;
-        if (c) TouchProbe.reset();
+        if (c) { TouchProbe.reset(); VideoGate.reset(); }
         DebugLog.event(c ? "машина подключена" : "машина отключена");
         DebugLog.snapshot(c ? "подключение" : "отключение");
         refresh();
