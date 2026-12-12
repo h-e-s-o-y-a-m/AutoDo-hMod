@@ -87,6 +87,7 @@ public final class ServiceForeground {
         if (c && DebugLog.isEnabled()) MAIN.postDelayed(STATS, STATS_MS);
         Service s = service;
         if (s != null) HmodTile.requestUpdate(s);
+        if (c && s != null) HidSdp.onConnected(s);
     }
 
     /** Режим отладки включили или выключили во время сессии. */

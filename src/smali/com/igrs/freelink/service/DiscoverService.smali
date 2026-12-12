@@ -814,6 +814,21 @@
 .method public declared-synchronized startScan(ZZ)Z
     .locals 9
 
+    # hmod: во время сессии не искать машины по BLE
+    invoke-static {}, Lcom/igrs/fix/SessionQuiet;->blockBleScan()Z
+
+    move-result v0
+
+    if-eqz v0, :hmod_scan_go
+
+    invoke-virtual {p0}, Lcom/igrs/freelink/service/DiscoverService;->stopScan()V
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :hmod_scan_go
+
     const-string v0, "DiscoverService->startScan->isClean:"
 
     const-string v1, "DiscoverService->startScan-----start dif:"

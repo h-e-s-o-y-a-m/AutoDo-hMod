@@ -1510,6 +1510,9 @@
         }
     .end annotation
 
+    # hmod: записи не проходят 7,5 с — закрыть канал, не дожидаясь ~20 с
+    invoke-static {p1, p2}, Lcom/igrs/fix/LinkWatch;->onIdle(Lio/netty/channel/ChannelHandlerContext;Ljava/lang/Object;)V
+
     .line 579
     instance-of v0, p2, Lio/netty/handler/timeout/IdleStateEvent;
 

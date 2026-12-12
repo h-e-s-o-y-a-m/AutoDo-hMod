@@ -47,15 +47,6 @@ public final class DebugToggle {
                 theme.setOnClickListener(new ThemeClick(a));
             }
 
-            if (themeId != 0) {
-                View wt = LayoutInflater.from(a).inflate(themeId, parent, false);
-                parent.addView(wt, at++);
-                ((TextView) wt.findViewWithTag("title")).setText(Txt.t("wifi_touch"));
-                TextView wv = (TextView) wt.findViewWithTag("value");
-                wv.setText(WifiTouch.label(a));
-                wt.setOnClickListener(new WifiTouch.Click(a, wv));
-            }
-
             View row = LayoutInflater.from(a).inflate(rowId, parent, false);
             parent.addView(row, at);
             View sw = row.findViewWithTag("switch");

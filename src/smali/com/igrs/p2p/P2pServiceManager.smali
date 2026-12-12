@@ -439,6 +439,17 @@
 .method public discoverServices()V
     .locals 4
 
+    # hmod: во время сессии не искать службы Wi-Fi Direct
+    invoke-static {}, Lcom/igrs/fix/SessionQuiet;->blockP2pServices()Z
+
+    move-result v0
+
+    if-eqz v0, :hmod_p2p_go
+
+    return-void
+
+    :hmod_p2p_go
+
     .line 201
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 

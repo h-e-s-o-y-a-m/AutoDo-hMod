@@ -477,6 +477,13 @@
     .line 289
     sput-boolean v0, Lcom/igrs/util/Common;->isShowHelp:Z
 
+    # hmod: машина подключена — окно закрылось, а сессия и службы остаются
+    invoke-static {}, Lcom/igrs/fix/SessionQuiet;->keepOnMainDestroy()Z
+
+    move-result v0
+
+    if-nez v0, :hmod_keep_session
+
     .line 290
     invoke-static {}, Lcom/igrs/freelink/MyApplication;->getInstance()Lcom/igrs/freelink/MyApplication;
 
@@ -505,6 +512,7 @@
     invoke-virtual {p0, v0}, Lcom/igrs/freelink/MainActivity;->stopService(Landroid/content/Intent;)Z
 
     .line 293
+    :hmod_keep_session
     invoke-super {p0}, Landroidx/appcompat/app/AppCompatActivity;->onDestroy()V
 
     return-void

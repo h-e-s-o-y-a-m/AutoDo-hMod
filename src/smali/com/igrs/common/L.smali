@@ -145,6 +145,17 @@
 
     move-result-object p1
 
+    # hmod: одинаковые шумные строки не чаще раза в минуту
+    invoke-static {p0, p1}, Lcom/igrs/fix/LogThrottle;->filter(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    if-nez p1, :hmod_log_go
+
+    return-void
+
+    :hmod_log_go
+
     .line 217
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
 
@@ -389,6 +400,17 @@
 
     move-result-object p1
 
+    # hmod: одинаковые шумные строки не чаще раза в минуту
+    invoke-static {p0, p1}, Lcom/igrs/fix/LogThrottle;->filter(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    if-nez p1, :hmod_log_go
+
+    return-void
+
+    :hmod_log_go
+
     .line 223
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
 
@@ -631,6 +653,17 @@
     invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
+
+    # hmod: одинаковые шумные строки не чаще раза в минуту
+    invoke-static {p0, p1}, Lcom/igrs/fix/LogThrottle;->filter(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    if-nez p1, :hmod_log_go
+
+    return-void
+
+    :hmod_log_go
 
     .line 211
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
@@ -1130,6 +1163,17 @@
 
     move-result-object p1
 
+    # hmod: одинаковые шумные строки не чаще раза в минуту
+    invoke-static {p0, p1}, Lcom/igrs/fix/LogThrottle;->filter(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    if-nez p1, :hmod_log_go
+
+    return-void
+
+    :hmod_log_go
+
     .line 229
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z
 
@@ -1160,6 +1204,17 @@
     invoke-static {p1}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
+
+    # hmod: одинаковые шумные строки не чаще раза в минуту
+    invoke-static {p0, p1}, Lcom/igrs/fix/LogThrottle;->filter(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    if-nez p1, :hmod_log_go
+
+    return-void
+
+    :hmod_log_go
 
     .line 235
     sget-boolean v0, Lcom/igrs/common/L;->isDebug:Z

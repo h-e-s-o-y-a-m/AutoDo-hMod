@@ -78,7 +78,7 @@
 .method private static build(Landroid/content/Context;Z)Landroid/app/Notification;
     .locals 9
 
-    .line 158
+    .line 159
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
@@ -91,14 +91,14 @@
 
     move-result-object v0
 
-    .line 159
+    .line 160
     if-eqz v0, :cond_0
 
     const/high16 v1, 0x10200000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 160
+    .line 161
     :cond_0
     const/4 v1, 0x0
 
@@ -117,7 +117,7 @@
 
     move-result-object v0
 
-    .line 162
+    .line 163
     :goto_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -135,7 +135,7 @@
 
     move-result v3
 
-    .line 163
+    .line 164
     if-nez v3, :cond_2
 
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
@@ -144,7 +144,7 @@
 
     iget v3, v3, Landroid/content/pm/ApplicationInfo;->icon:I
 
-    .line 164
+    .line 165
     :cond_2
     if-eqz p1, :cond_3
 
@@ -160,57 +160,57 @@
 
     move-result-object v4
 
-    .line 165
+    .line 166
     new-instance v5, Landroid/app/Notification$Builder;
 
     const-string v6, "hmod_service"
 
     invoke-direct {v5, p0, v6}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 166
+    .line 167
     invoke-virtual {v5, v3}, Landroid/app/Notification$Builder;->setSmallIcon(I)Landroid/app/Notification$Builder;
 
     move-result-object v3
 
-    .line 167
+    .line 168
     const-string v5, "AutoDo hMod"
 
     invoke-virtual {v3, v5}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object v3
 
-    .line 168
+    .line 169
     invoke-virtual {v3, v4}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
     move-result-object v3
 
-    .line 169
+    .line 170
     const/4 v5, 0x1
 
     invoke-virtual {v3, v5}, Landroid/app/Notification$Builder;->setOngoing(Z)Landroid/app/Notification$Builder;
 
     move-result-object v3
 
-    .line 170
+    .line 171
     const/4 v6, 0x0
 
     invoke-virtual {v3, v6}, Landroid/app/Notification$Builder;->setShowWhen(Z)Landroid/app/Notification$Builder;
 
     move-result-object v3
 
-    .line 171
+    .line 172
     invoke-virtual {v3, v5}, Landroid/app/Notification$Builder;->setOnlyAlertOnce(Z)Landroid/app/Notification$Builder;
 
     move-result-object v3
 
-    .line 172
+    .line 173
     const-string v6, "service"
 
     invoke-virtual {v3, v6}, Landroid/app/Notification$Builder;->setCategory(Ljava/lang/String;)Landroid/app/Notification$Builder;
 
     move-result-object v3
 
-    .line 173
+    .line 174
     if-eqz p1, :cond_4
 
     invoke-static {}, Lcom/igrs/fix/DebugLog;->isEnabled()Z
@@ -219,12 +219,12 @@
 
     if-eqz v6, :cond_4
 
-    .line 174
+    .line 175
     invoke-static {}, Lcom/igrs/fix/ServiceForeground;->stats()Ljava/lang/String;
 
     move-result-object v6
 
-    .line 175
+    .line 176
     const-string v7, "debug"
 
     invoke-static {v7}, Lcom/igrs/fix/Txt;->t(Ljava/lang/String;)Ljava/lang/String;
@@ -233,7 +233,7 @@
 
     invoke-virtual {v3, v7}, Landroid/app/Notification$Builder;->setSubText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
-    .line 176
+    .line 177
     new-instance v7, Landroid/app/Notification$BigTextStyle;
 
     invoke-direct {v7}, Landroid/app/Notification$BigTextStyle;-><init>()V
@@ -266,20 +266,20 @@
 
     invoke-virtual {v3, v4}, Landroid/app/Notification$Builder;->setStyle(Landroid/app/Notification$Style;)Landroid/app/Notification$Builder;
 
-    .line 177
+    .line 178
     invoke-virtual {v3, v6}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
-    .line 179
+    .line 180
     :cond_4
     if-eqz v0, :cond_5
 
     invoke-virtual {v3, v0}, Landroid/app/Notification$Builder;->setContentIntent(Landroid/app/PendingIntent;)Landroid/app/Notification$Builder;
 
-    .line 180
+    .line 181
     :cond_5
     if-eqz p1, :cond_6
 
-    .line 181
+    .line 182
     new-instance p1, Landroid/content/Intent;
 
     const-string v0, "com.igrs.auto.fix.HMOD_DISCONNECT"
@@ -294,14 +294,14 @@
 
     move-result-object p1
 
-    .line 182
+    .line 183
     const/16 v0, 0x1c87
 
     invoke-static {p0, v0, p1, v2}, Landroid/app/PendingIntent;->getBroadcast(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
 
     move-result-object p0
 
-    .line 184
+    .line 185
     new-instance p1, Landroid/app/Notification$Action$Builder;
 
     move-object v0, v1
@@ -322,7 +322,7 @@
 
     invoke-virtual {v3, p0}, Landroid/app/Notification$Builder;->addAction(Landroid/app/Notification$Action;)Landroid/app/Notification$Builder;
 
-    .line 186
+    .line 187
     :cond_6
     sget p0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -332,7 +332,7 @@
 
     invoke-virtual {v3, v5}, Landroid/app/Notification$Builder;->setForegroundServiceBehavior(I)Landroid/app/Notification$Builder;
 
-    .line 187
+    .line 188
     :cond_7
     invoke-virtual {v3}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
 
@@ -344,7 +344,7 @@
 .method static disconnect()V
     .locals 2
 
-    .line 111
+    .line 112
     sget-object v0, Lcom/igrs/fix/ServiceForeground;->MAIN:Landroid/os/Handler;
 
     new-instance v1, Lcom/igrs/fix/ServiceForeground$2;
@@ -353,7 +353,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 130
+    .line 131
     return-void
 .end method
 
@@ -369,14 +369,14 @@
 .method public static onDebugChanged()V
     .locals 3
 
-    .line 94
+    .line 95
     sget-object v0, Lcom/igrs/fix/ServiceForeground;->MAIN:Landroid/os/Handler;
 
     sget-object v1, Lcom/igrs/fix/ServiceForeground;->STATS:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 95
+    .line 96
     sget-boolean v2, Lcom/igrs/fix/ServiceForeground;->connected:Z
 
     if-eqz v2, :cond_0
@@ -391,11 +391,11 @@
 
     goto :goto_0
 
-    .line 96
+    .line 97
     :cond_0
     invoke-static {}, Lcom/igrs/fix/ServiceForeground;->refresh()V
 
-    .line 97
+    .line 98
     :goto_0
     return-void
 .end method
@@ -403,15 +403,15 @@
 .method static refresh()V
     .locals 3
 
-    .line 100
+    .line 101
     sget-object v0, Lcom/igrs/fix/ServiceForeground;->service:Landroid/app/Service;
 
-    .line 101
+    .line 102
     if-nez v0, :cond_0
 
     return-void
 
-    .line 103
+    .line 104
     :cond_0
     :try_start_0
     const-string v1, "notification"
@@ -422,7 +422,7 @@
 
     check-cast v1, Landroid/app/NotificationManager;
 
-    .line 104
+    .line 105
     if-eqz v1, :cond_1
 
     sget-boolean v2, Lcom/igrs/fix/ServiceForeground;->connected:Z
@@ -437,15 +437,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 106
+    .line 107
     :cond_1
     goto :goto_0
 
-    .line 105
+    .line 106
     :catchall_0
     move-exception v0
 
-    .line 107
+    .line 108
     :goto_0
     return-void
 .end method
@@ -453,14 +453,14 @@
 .method private static registerReceiver(Landroid/app/Service;)V
     .locals 4
 
-    .line 133
+    .line 134
     sget-object v0, Lcom/igrs/fix/ServiceForeground;->receiver:Landroid/content/BroadcastReceiver;
 
     if-eqz v0, :cond_0
 
     return-void
 
-    .line 134
+    .line 135
     :cond_0
     new-instance v0, Lcom/igrs/fix/ServiceForeground$3;
 
@@ -468,7 +468,7 @@
 
     sput-object v0, Lcom/igrs/fix/ServiceForeground;->receiver:Landroid/content/BroadcastReceiver;
 
-    .line 140
+    .line 141
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -491,7 +491,7 @@
 
     move-result-object v0
 
-    .line 141
+    .line 142
     sget-object v1, Lcom/igrs/fix/ServiceForeground;->receiver:Landroid/content/BroadcastReceiver;
 
     new-instance v2, Landroid/content/IntentFilter;
@@ -504,7 +504,7 @@
 
     invoke-virtual {p0, v1, v2, v0, v3}, Landroid/app/Service;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;)Landroid/content/Intent;
 
-    .line 142
+    .line 143
     return-void
 .end method
 
@@ -571,9 +571,9 @@
 
     invoke-static {}, Lcom/igrs/fix/DebugLog;->isEnabled()Z
 
-    move-result p0
+    move-result v2
 
-    if-eqz p0, :cond_4
+    if-eqz v2, :cond_4
 
     const-wide/16 v2, 0x1388
 
@@ -581,15 +581,23 @@
 
     .line 88
     :cond_4
-    sget-object p0, Lcom/igrs/fix/ServiceForeground;->service:Landroid/app/Service;
+    sget-object v0, Lcom/igrs/fix/ServiceForeground;->service:Landroid/app/Service;
 
     .line 89
-    if-eqz p0, :cond_5
+    if-eqz v0, :cond_5
 
-    invoke-static {p0}, Lcom/igrs/fix/HmodTile;->requestUpdate(Landroid/content/Context;)V
+    invoke-static {v0}, Lcom/igrs/fix/HmodTile;->requestUpdate(Landroid/content/Context;)V
 
     .line 90
     :cond_5
+    if-eqz p0, :cond_6
+
+    if-eqz v0, :cond_6
+
+    invoke-static {v0}, Lcom/igrs/fix/HidSdp;->onConnected(Landroid/content/Context;)V
+
+    .line 91
+    :cond_6
     return-void
 .end method
 
@@ -682,7 +690,7 @@
 .method static stats()Ljava/lang/String;
     .locals 4
 
-    .line 151
+    .line 152
     sget v0, Lcom/igrs/util/RuntimeInfo;->info_bit:I
 
     int-to-float v0, v0
@@ -699,7 +707,7 @@
 
     move-result v0
 
-    .line 152
+    .line 153
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -766,7 +774,7 @@
 
     move-result-object v0
 
-    .line 153
+    .line 154
     const-string v1, "mbit"
 
     invoke-static {v1}, Lcom/igrs/fix/Txt;->t(Ljava/lang/String;)Ljava/lang/String;
@@ -793,7 +801,7 @@
 
     move-result-object v0
 
-    .line 154
+    .line 155
     invoke-static {v1}, Lcom/igrs/fix/Txt;->t(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -806,7 +814,7 @@
 
     move-result-object v0
 
-    .line 152
+    .line 153
     return-object v0
 .end method
 
@@ -849,14 +857,14 @@
 .method private static unregisterReceiver(Landroid/app/Service;)V
     .locals 1
 
-    .line 145
+    .line 146
     sget-object v0, Lcom/igrs/fix/ServiceForeground;->receiver:Landroid/content/BroadcastReceiver;
 
     if-nez v0, :cond_0
 
     return-void
 
-    .line 146
+    .line 147
     :cond_0
     :try_start_0
     invoke-virtual {p0, v0}, Landroid/app/Service;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
@@ -868,12 +876,12 @@
     :catchall_0
     move-exception p0
 
-    .line 147
+    .line 148
     :goto_0
     const/4 p0, 0x0
 
     sput-object p0, Lcom/igrs/fix/ServiceForeground;->receiver:Landroid/content/BroadcastReceiver;
 
-    .line 148
+    .line 149
     return-void
 .end method

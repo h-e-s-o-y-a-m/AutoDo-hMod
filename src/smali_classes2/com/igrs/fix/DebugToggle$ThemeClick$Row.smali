@@ -29,7 +29,7 @@
 .method constructor <init>(Landroid/view/View;[II)V
     .locals 0
 
-    .line 112
+    .line 103
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/igrs/fix/DebugToggle$ThemeClick$Row;->root:Landroid/view/View;
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 113
+    .line 104
     iget-object p1, p0, Lcom/igrs/fix/DebugToggle$ThemeClick$Row;->selected:[I
 
     iget v0, p0, Lcom/igrs/fix/DebugToggle$ThemeClick$Row;->idx:I

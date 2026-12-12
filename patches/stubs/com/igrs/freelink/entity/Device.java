@@ -1,1 +1,1 @@
-package com.igrs.freelink.entity; public class Device {}
+package com.igrs.freelink.entity; public class Device { public String bt_mac; }

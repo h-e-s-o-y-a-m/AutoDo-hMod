@@ -30,7 +30,7 @@
 .method constructor <init>(Landroid/app/Activity;)V
     .locals 0
 
-    .line 157
+    .line 148
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/igrs/fix/DebugToggle$Share;->a:Landroid/app/Activity;
@@ -46,23 +46,23 @@
         }
     .end annotation
 
-    .line 189
+    .line 180
     invoke-virtual {p1}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object p1
 
-    .line 190
+    .line 181
     const/4 v0, 0x0
 
     if-nez p1, :cond_0
 
     return v0
 
-    .line 191
+    .line 182
     :cond_0
     nop
 
-    .line 192
+    .line 183
     array-length v1, p1
 
     move v2, v0
@@ -72,7 +72,7 @@
 
     aget-object v3, p1, v0
 
-    .line 193
+    .line 184
     invoke-virtual {v3}, Ljava/io/File;->isFile()Z
 
     move-result v4
@@ -91,7 +91,7 @@
 
     goto :goto_3
 
-    .line 194
+    .line 185
     :cond_1
     new-instance v4, Ljava/util/zip/ZipEntry;
 
@@ -119,7 +119,7 @@
 
     invoke-virtual {p0, v4}, Ljava/util/zip/ZipOutputStream;->putNextEntry(Ljava/util/zip/ZipEntry;)V
 
-    .line 197
+    .line 188
     new-instance v4, Ljava/io/BufferedReader;
 
     new-instance v5, Ljava/io/InputStreamReader;
@@ -134,7 +134,7 @@
 
     invoke-direct {v4, v5}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 200
+    .line 191
     :goto_1
     :try_start_0
     invoke-virtual {v4}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
@@ -143,7 +143,7 @@
 
     if-eqz v5, :cond_2
 
-    .line 201
+    .line 192
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -176,19 +176,19 @@
 
     goto :goto_1
 
-    .line 203
+    .line 194
     :cond_2
     invoke-virtual {v4}, Ljava/io/BufferedReader;->close()V
 
-    .line 204
+    .line 195
     invoke-virtual {p0}, Ljava/util/zip/ZipOutputStream;->closeEntry()V
 
-    .line 205
+    .line 196
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_3
 
-    .line 197
+    .line 188
     :catchall_0
     move-exception p0
 
@@ -207,14 +207,14 @@
     :goto_2
     throw p0
 
-    .line 192
+    .line 183
     :cond_3
     :goto_3
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 207
+    .line 198
     :cond_4
     return v2
 .end method
@@ -224,15 +224,15 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 160
+    .line 151
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 161
+    .line 152
     nop
 
-    .line 162
+    .line 153
     new-instance v0, Ljava/lang/Thread;
 
     const-string v1, "hmod-zip"
@@ -241,7 +241,7 @@
 
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 163
+    .line 154
     new-instance v0, Lcom/igrs/fix/DebugToggle$Enable;
 
     invoke-direct {v0, p1}, Lcom/igrs/fix/DebugToggle$Enable;-><init>(Landroid/view/View;)V
@@ -250,24 +250,24 @@
 
     invoke-virtual {p1, v0, v1, v2}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 164
+    .line 155
     return-void
 .end method
 
 .method public run()V
     .locals 9
 
-    .line 167
+    .line 158
     const-string v0, "AutoDo-hMod-log-"
 
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/igrs/fix/DebugToggle$Share;->zip:Ljava/io/File;
 
-    .line 168
+    .line 159
     iput-object v1, p0, Lcom/igrs/fix/DebugToggle$Share;->error:Ljava/lang/String;
 
-    .line 170
+    .line 161
     const/4 v2, 0x0
 
     :try_start_0
@@ -277,7 +277,7 @@
 
     move-result-object v1
 
-    .line 171
+    .line 162
     new-instance v3, Ljava/io/File;
 
     iget-object v4, p0, Lcom/igrs/fix/DebugToggle$Share;->a:Landroid/app/Activity;
@@ -306,7 +306,7 @@
 
     invoke-direct {v7}, Ljava/util/Date;-><init>()V
 
-    .line 172
+    .line 163
     invoke-virtual {v6, v7}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
 
     move-result-object v6
@@ -327,7 +327,7 @@
 
     invoke-direct {v3, v4, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 173
+    .line 164
     iget-object v4, p0, Lcom/igrs/fix/DebugToggle$Share;->a:Landroid/app/Activity;
 
     invoke-virtual {v4}, Landroid/app/Activity;->getExternalCacheDir()Ljava/io/File;
@@ -338,7 +338,7 @@
 
     move-result-object v4
 
-    .line 174
+    .line 165
     if-eqz v4, :cond_1
 
     array-length v5, v4
@@ -367,11 +367,11 @@
 
     goto :goto_0
 
-    .line 175
+    .line 166
     :cond_1
     nop
 
-    .line 176
+    .line 167
     new-instance v0, Ljava/util/zip/ZipOutputStream;
 
     new-instance v4, Ljava/io/FileOutputStream;
@@ -382,7 +382,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 177
+    .line 168
     :try_start_1
     new-instance v4, Ljava/io/File;
 
@@ -398,7 +398,7 @@
 
     add-int/2addr v4, v2
 
-    .line 178
+    .line 169
     new-instance v5, Ljava/io/File;
 
     const-string v6, "Logs"
@@ -415,11 +415,11 @@
 
     add-int/2addr v4, v1
 
-    .line 179
+    .line 170
     :try_start_2
     invoke-virtual {v0}, Ljava/util/zip/ZipOutputStream;->close()V
 
-    .line 180
+    .line 171
     if-nez v4, :cond_2
 
     invoke-virtual {v3}, Ljava/io/File;->delete()Z
@@ -438,17 +438,17 @@
 
     goto :goto_1
 
-    .line 181
+    .line 172
     :cond_2
     iput-object v3, p0, Lcom/igrs/fix/DebugToggle$Share;->zip:Ljava/io/File;
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 184
+    .line 175
     :goto_1
     goto :goto_3
 
-    .line 176
+    .line 167
     :catchall_0
     move-exception v1
 
@@ -470,11 +470,11 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_2
 
-    .line 182
+    .line 173
     :catchall_2
     move-exception v0
 
-    .line 183
+    .line 174
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -513,7 +513,7 @@
 
     iput-object v0, p0, Lcom/igrs/fix/DebugToggle$Share;->error:Ljava/lang/String;
 
-    .line 185
+    .line 176
     :goto_3
     new-instance v0, Landroid/os/Handler;
 
@@ -529,6 +529,6 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 186
+    .line 177
     return-void
 .end method
