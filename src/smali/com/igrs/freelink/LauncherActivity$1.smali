@@ -56,6 +56,10 @@
 
     invoke-virtual {v0, v1}, Lcom/igrs/freelink/LauncherActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
+    # hmod: переход на главный экран один раз. Таймер гасится только в onStop, а экземпляр заставки,
+    # закрытый до показа, onStop не получает — без этого он раз в секунду снова открывал главное окно
+    invoke-virtual {p0}, Ljava/util/TimerTask;->cancel()Z
+
     .line 202
     :cond_0
     iget-object v0, p0, Lcom/igrs/freelink/LauncherActivity$1;->this$0:Lcom/igrs/freelink/LauncherActivity;
