@@ -8,7 +8,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
-import android.util.Log;
+import com.igrs.common.L;
 import java.util.Locale;
 
 /**
@@ -39,7 +39,7 @@ public final class CaptureLauncher {
                 return mpm.createScreenCaptureIntent(
                         android.media.projection.MediaProjectionConfig.createConfigForDefaultDisplay());
             } catch (Throwable t) {
-                Log.e(TAG, "createScreenCaptureIntent(config) failed, fallback", t);
+                L.e(TAG, "createScreenCaptureIntent(config) failed, fallback: " + LogFile.shortTrace(t));
             }
         }
         return mpm.createScreenCaptureIntent();
@@ -48,15 +48,15 @@ public final class CaptureLauncher {
     /** Заменяет context.startActivity(intent) в ScreenRecordManager.start(...). */
     public static void start(Context context, Intent intent) {
         if (isForeground()) {
-            Log.i(TAG, "app in foreground, starting capture activity");
+            L.i(TAG, "app in foreground, starting capture activity");
             context.startActivity(intent);
             return;
         }
-        Log.i(TAG, "app in background, posting notification instead of starting activity");
+        L.i(TAG, "app in background, posting notification instead of starting activity");
         try {
             postNotification(context, intent);
         } catch (Throwable t) {
-            Log.e(TAG, "postNotification failed", t);
+            L.e(TAG, "postNotification failed: " + LogFile.shortTrace(t));
         }
     }
 
@@ -68,7 +68,7 @@ public final class CaptureLauncher {
                 nm.cancel(NOTIFICATION_ID);
             }
         } catch (Throwable t) {
-            Log.e(TAG, "cancel failed", t);
+            L.e(TAG, "cancel failed: " + LogFile.shortTrace(t));
         }
     }
 

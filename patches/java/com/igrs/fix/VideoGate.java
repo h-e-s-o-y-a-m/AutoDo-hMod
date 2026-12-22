@@ -1,7 +1,9 @@
 package com.igrs.fix;
 
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
-import android.util.Log;
+import com.igrs.common.L;
 import com.igrs.medialib.ScreenRecordManager;
 import io.netty.channel.Channel;
 
@@ -14,7 +16,8 @@ import io.netty.channel.Channel;
  *
  * Здесь: пока канал не готов к записи, кадры выбрасываются. Когда канал снова готов,
  * просим у кодировщика ключевой кадр и до его прихода промежуточные кадры не шлём,
- * чтобы у машины не было «битой» картинки.
+ * чтобы у машины не было «битой» картинки. Готовность канала проверяем и по таймеру:
+ * запрос не ждёт следующего кадра, и тот уже приходит ключевым.
  *
  * Ключевой кадр помечает EncodeThread перед вызовом sendVideoMessage (markKeyFrame),
  * цепочка вызовов до NettyClient.sendVideoMessage синхронная, в том же потоке.
@@ -22,6 +25,9 @@ import io.netty.channel.Channel;
 public final class VideoGate {
     private static final String TAG = "AutoDoFix";
     private static final long KEY_REQUEST_INTERVAL_MS = 500;
+
+    private static final long WRITABLE_POLL_MS = 100;
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private static final ThreadLocal<Boolean> NEXT_IS_KEY = new ThreadLocal<>();
     private static volatile boolean waitingForKey;
@@ -53,15 +59,16 @@ public final class VideoGate {
         try {
             if (!channel.isWritable()) {
                 if (!waitingForKey) {
-                    Log.w(TAG, "video: channel congested, dropping frames until next key frame");
+                    L.i(TAG, "video: channel congested, dropping frames until next key frame");
+                    waitingForKey = true;
+                    MAIN.postDelayed(new WritableCheck(channel), WRITABLE_POLL_MS);
                 }
-                waitingForKey = true;
                 dropped++;
                 return false;
             }
             if (waitingForKey) {
                 if (key) {
-                    Log.i(TAG, "video: resumed on key frame, dropped=" + dropped);
+                    L.i(TAG, "video: resumed on key frame, dropped=" + dropped);
                     waitingForKey = false;
                     dropped = 0;
                     return true;
@@ -76,6 +83,22 @@ public final class VideoGate {
         return true;
     }
 
+    /** Ждёт, пока канал освободится, и один раз просит ключевой кадр. */
+    static final class WritableCheck implements Runnable {
+        final Channel channel;
+
+        WritableCheck(Channel channel) {
+            this.channel = channel;
+        }
+
+        @Override
+        public void run() {
+            if (!waitingForKey || !channel.isActive()) return;
+            if (channel.isWritable()) requestKeyThrottled();
+            else MAIN.postDelayed(this, WRITABLE_POLL_MS);
+        }
+    }
+
     private static void requestKeyThrottled() {
         long now = SystemClock.uptimeMillis();
         if (now - lastKeyRequest < KEY_REQUEST_INTERVAL_MS) {
@@ -88,7 +111,7 @@ public final class VideoGate {
                 m.requestKey();
             }
         } catch (Throwable t) {
-            Log.e(TAG, "requestKey failed", t);
+            L.e(TAG, "requestKey failed: " + LogFile.shortTrace(t));
         }
     }
 }

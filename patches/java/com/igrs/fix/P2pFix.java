@@ -2,9 +2,10 @@ package com.igrs.fix;
 
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
+import com.igrs.common.L;
 import com.igrs.event.P2pEvent;
 import com.igrs.p2p.P2pManager;
+import com.igrs.util.RuntimeInfo;
 import java.lang.reflect.Field;
 import org.greenrobot.eventbus.EventBus;
 
@@ -37,24 +38,32 @@ public final class P2pFix {
     /** Заменяет sleep(2000) + connect(addr) в P2pManager$4.onFailure. */
     public static void retryConnect(final P2pManager manager, final String address) {
         if (connectRetries >= CONNECT_MAX_RETRIES) {
-            Log.w(TAG, "p2p connect: retries exhausted, reporting failure");
+            L.i(TAG, "p2p connect: retries exhausted, reporting failure");
             connectRetries = 0;
             setBoolean(manager, "retryConnect", false);
             try {
                 EventBus.getDefault().post(new P2pEvent(P2P_FAIL, null));
             } catch (Throwable t) {
-                Log.e(TAG, "post P2P_FAIL failed", t);
+                L.e(TAG, "post P2P_FAIL failed: " + LogFile.shortTrace(t));
             }
             return;
         }
         connectRetries++;
-        Log.i(TAG, "p2p connect: retry " + connectRetries + "/" + CONNECT_MAX_RETRIES);
-        MAIN.postDelayed(new Runnable() {
+        L.i(TAG, "p2p connect: retry " + connectRetries + "/" + CONNECT_MAX_RETRIES);
+        MAIN.removeCallbacksAndMessages(CONNECT_TOKEN);
+        MAIN.postAtTime(new Runnable() {
             @Override
             public void run() {
+                // «Отмена» и «Отключить» очищают адрес машины (MyApplication.setCurrent_device(null))
+                String target = RuntimeInfo.ser_p2p_mac;
+                if (target == null || target.isEmpty()) {
+                    L.i(TAG, "p2p connect: cancelled, retry skipped");
+                    connectRetries = 0;
+                    return;
+                }
                 manager.connect(address);
             }
-        }, CONNECT_RETRY_DELAY_MS);
+        }, CONNECT_TOKEN, android.os.SystemClock.uptimeMillis() + CONNECT_RETRY_DELAY_MS);
     }
 
     /** Вызывается из P2pManager$4.onSuccess: подключение удалось, счётчики обнуляются. */
@@ -84,10 +93,12 @@ public final class P2pFix {
 
     /** Вызывается в начале P2pManager.connect(): новая сессия, счётчики с нуля. */
     public static void onNewSession() {
+        MAIN.removeCallbacksAndMessages(CONNECT_TOKEN);
         connectRetries = 0;
         discoverRestarts = 0;
     }
 
+    private static final Object CONNECT_TOKEN = new Object();
     private static final Object DISCOVER_TOKEN = new Object();
 
     private static boolean getBoolean(Object o, String name) {
@@ -106,7 +117,7 @@ public final class P2pFix {
             f.setAccessible(true);
             f.setBoolean(o, v);
         } catch (Throwable t) {
-            Log.e(TAG, "set " + name + " failed", t);
+            L.e(TAG, "set " + name + " failed: " + LogFile.shortTrace(t));
         }
     }
 }

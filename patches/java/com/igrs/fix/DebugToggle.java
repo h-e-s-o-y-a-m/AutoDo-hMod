@@ -141,17 +141,22 @@ public final class DebugToggle {
 
     /** Собирает hmod_debug/ и обычные Logs/ в zip и открывает «Поделиться». */
     static final class Share implements View.OnClickListener, Runnable {
+        /** Архив уже собирается (только главный поток). Общий на все экраны: экран могли пересоздать. */
+        static boolean busy;
+
         final Activity a;
+        View button;
         File zip;
         String error;
 
         Share(Activity a) { this.a = a; }
 
         @Override public void onClick(View v) {
+            if (busy) return;
+            busy = true;
+            button = v;
             v.setEnabled(false);
-            final View fv = v;
             new Thread(this, "hmod-zip").start();
-            fv.postDelayed(new Enable(fv), 1500);
         }
 
         @Override public void run() {
@@ -204,8 +209,10 @@ public final class DebugToggle {
         Done(Share s) { this.s = s; }
 
         @Override public void run() {
+            Share.busy = false;
+            s.button.setEnabled(true);
             Activity a = s.a;
-            if (a.isFinishing()) return;
+            if (a.isFinishing() || a.isDestroyed()) return;
             if (s.zip == null) {
                 Toast.makeText(a, s.error, Toast.LENGTH_LONG).show();
                 return;
@@ -222,11 +229,5 @@ public final class DebugToggle {
                 Toast.makeText(a, str(a, "hmod_debug_zip_fail") + ": " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         }
-    }
-
-    static final class Enable implements Runnable {
-        final View v;
-        Enable(View v) { this.v = v; }
-        @Override public void run() { v.setEnabled(true); }
     }
 }

@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 74
+    .line 83
     iput-object p1, p0, Lcom/igrs/fix/P2pFix$2;->val$manager:Lcom/igrs/p2p/P2pManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,26 +43,26 @@
 .method public run()V
     .locals 2
 
-    .line 77
+    .line 86
     iget-object v0, p0, Lcom/igrs/fix/P2pFix$2;->val$manager:Lcom/igrs/p2p/P2pManager;
 
     const-string v1, "isConnected"
 
-    invoke-static {v0, v1}, Lcom/igrs/fix/P2pFix;->access$000(Ljava/lang/Object;Ljava/lang/String;)Z
+    invoke-static {v0, v1}, Lcom/igrs/fix/P2pFix;->access$100(Ljava/lang/Object;Ljava/lang/String;)Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    .line 78
+    .line 87
     return-void
 
-    .line 80
+    .line 89
     :cond_0
     iget-object v0, p0, Lcom/igrs/fix/P2pFix$2;->val$manager:Lcom/igrs/p2p/P2pManager;
 
     invoke-virtual {v0}, Lcom/igrs/p2p/P2pManager;->discover()V
 
-    .line 81
+    .line 90
     return-void
 .end method

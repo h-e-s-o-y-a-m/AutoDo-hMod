@@ -9,7 +9,6 @@
         Lcom/igrs/fix/DebugToggle$ThemeClick;,
         Lcom/igrs/fix/DebugToggle$Toggle;,
         Lcom/igrs/fix/DebugToggle$Share;,
-        Lcom/igrs/fix/DebugToggle$Enable;,
         Lcom/igrs/fix/DebugToggle$Done;
     }
 .end annotation
