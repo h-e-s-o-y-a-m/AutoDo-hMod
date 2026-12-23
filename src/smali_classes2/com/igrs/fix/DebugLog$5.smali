@@ -50,6 +50,10 @@
 
     move-result-object v0
 
+    invoke-static {v0}, Lcom/igrs/fix/LogSanitizer;->clean(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     invoke-static {v0}, Lcom/igrs/fix/DebugLog;->access$500(Ljava/lang/String;)V
 
     return-void

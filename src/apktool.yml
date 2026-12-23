@@ -7,8 +7,8 @@ sdkInfo:
   minSdkVersion: 26
   targetSdkVersion: 31
 versionInfo:
-  versionCode: 221
-  versionName: "1.5.5"
+  versionCode: 222
+  versionName: "1.5.6"
 resourcesInfo:
   packageId: 127
 doNotCompress:

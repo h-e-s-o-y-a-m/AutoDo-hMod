@@ -141,7 +141,7 @@ public final class DebugLog {
     /** Событие от модов (сессия, касания и т. п.). */
     public static void event(String msg) {
         if (!enabled) return;
-        line("[hmod] " + msg);
+        line("[hmod] " + LogSanitizer.clean(msg));
     }
 
     private static void line(String s) {
@@ -252,7 +252,7 @@ public final class DebugLog {
     public static void snapshot(final String why) {
         if (!enabled) return;
         handler().post(new Runnable() {
-            @Override public void run() { append(buildSnapshot(why)); }
+            @Override public void run() { append(LogSanitizer.clean(buildSnapshot(why))); }
         });
     }
 
@@ -300,7 +300,7 @@ public final class DebugLog {
             Set<BluetoothDevice> bonded = a.getBondedDevices();
             if (bonded != null) {
                 for (BluetoothDevice d : bonded) {
-                    sb.append("  bonded: ").append(d.getName()).append(" ").append(mask(d.getAddress()))
+                    sb.append("  bonded: ").append(d.getName()).append(" ").append(d.getAddress())
                       .append(" type=").append(d.getType())
                       .append(" class=0x").append(d.getBluetoothClass() == null ? "?" : Integer.toHexString(d.getBluetoothClass().getDeviceClass()));
                     ParcelUuid[] u = d.getUuids();
@@ -353,11 +353,5 @@ public final class DebugLog {
         } catch (Throwable t) {
             event("input listener: " + t);
         }
-    }
-
-    /** Последние байты MAC скрываем только частично: по ним видно, та ли это машина. */
-    private static String mask(String mac) {
-        if (mac == null || mac.length() < 8) return String.valueOf(mac);
-        return "**:**:**:" + mac.substring(mac.length() - 8);
     }
 }
